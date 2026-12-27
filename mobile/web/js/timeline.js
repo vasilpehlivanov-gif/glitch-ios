@@ -15,8 +15,8 @@ function drawTimeline() {
     if (kind === 'video') for (const c of mine) if (joined(c) && c.dur * S.ppf > 26) lane.append(el('button', { class: 'cut' + (c.trans ? ' on' : ''), 'aria-label': 'Transition', style: `left:${half + c.start * S.ppf}px`, onclick: e => { e.stopPropagation(); S.sel = new Set([c.id]); refresh(); Sheets.library('trans', 'All', 'Transitions'); } }, icon('trans')));
     rows.push(lane);
   }
-  const ask = (label, ic, fn) => el('div', { class: 'lane ask' }, el('button', { style: `left:${half}px;width:${Math.max(150, dur * S.ppf)}px`, onclick: fn }, icon('plus'), label, icon(ic)));
-  if (dur) { if (!p.clips.some(c => trackOf(c).type === 'audio')) rows.push(ask('Add audio', 'audio', () => Sheets.library('audio', null, 'Audio'))); if (!p.clips.some(c => c.kind === 'text')) rows.push(ask('Add text', 'text', () => Sheets.library('text', 'Titles', 'Text'))); }
+  const ask = (label, fn) => el('div', { class: 'lane ask' }, el('button', { style: `left:${half}px;width:${Math.max(150, dur * S.ppf)}px`, 'aria-label': label, onclick: fn }, el('span', {}, icon('plus'), label)));
+  if (dur) { if (!p.clips.some(c => trackOf(c).type === 'audio')) rows.push(ask('Add audio', () => Sheets.library('audio', null, 'Audio'))); if (!p.clips.some(c => c.kind === 'text')) rows.push(ask('Add text', () => Sheets.library('text', 'Titles', 'Text'))); }
   /* a touched node must stay in the page until the finger is up, or the gesture dies */
   const keep = new Set((TL.held || []).map(n => n.isConnected && n.closest('#lanes > *')).filter(Boolean)); for (const n of [...lanes.children]) if (keep.has(n)) n.style.display = 'none'; else n.remove(); lanes.append(...rows); lanes.classList.toggle('picked', S.sel.size > 0); for (const m of p.markers) lanes.append(el('div', { class: 'mk' + (m.type === 'user' ? ' user' : ''), style: `left:${half + m.f * S.ppf}px` }));
   $('#tlSide').replaceChildren(...(p.clips.some(c => trackOf(c).name === 'Video' && Media.get(c.assetId)?.audio) ? [muteButton()] : [])); sc.scrollTop = top; syncScroll(true); Motion.timeline(was); Chrome.update();
@@ -75,7 +75,7 @@ function tick() {
   const now = performance.now(), ft = now - lastTick; lastTick = now; slowCount = clamp(slowCount + (ft > 1700 / S.p.fps ? 1 : -1), 0, 60);
   const f = f0 + Math.floor(Math.max(0, Audio_.ctx.currentTime - t0) * S.p.fps), end = range ? range[1] : Core.duration(S.p);
   if (f >= end) { if (range && S.loop) { S.f = range[0]; return play(range); } S.f = Math.max(0, end - 1); pause(); seekShow(); return; }
-  S.f = f; syncVideos(); paint();
+  S.f = f; if (f % 20 === 0) sparePlayers(S.p, f); syncVideos(); paint();
   /* too much for this phone right now: draw a smaller preview. The export is always full size. */
   if (slowCount > 45 && S.q > .25) { S.q = S.q > .4 ? .34 : .25; slowCount = 0; resizePreview(); }
   raf = requestAnimationFrame(tick);

@@ -49,7 +49,7 @@ function dockItems() {
   const c = primary(), many_ = S.sel.size > 1;
   if (many_) return ['many', [['dup', 'Duplicate', 'dup', () => Cmd.dup()], ['del', 'Delete', 'trash', () => Cmd.del()]]];
   if (!c) return ['root', [
-    ['edit', 'Edit', 'split', () => { const v = clipUnder(S.f); if (!v) return toast('Add a video first.'); S.sel = new Set([v.id]); refresh(); }],
+    ['edit', 'Edit', 'split', () => { const v = clipUnder(S.f) || S.p.clips.filter(c => c.kind === 'media' && trackOf(c).type === 'video').sort((a, b) => Math.abs(a.start + a.dur / 2 - S.f) - Math.abs(b.start + b.dur / 2 - S.f))[0]; if (!v) return toast('Add a video first.'); if (S.f < v.start || S.f >= v.start + v.dur) S.f = S.f < v.start ? v.start : v.start + v.dur - 1; S.sel = new Set([v.id]); refresh(); }],
     ['audio', 'Audio', 'audio', () => Sheets.library('audio', null, 'Audio')], ['text', 'Text', 'text', lib('text', 'Titles', 'Text')], ['fx', 'Effects', 'fx', lib('fx', 'All', 'Effects')], ['lab', 'LAB 15', 'lab', lib('lab', null, 'LAB 15')], ['looks', 'Looks', 'layers', lib('fx', 'Looks', 'Looks')],
     ['overlay', 'Overlay', 'overlay', () => addOverlay()], ['filters', 'Filters', 'filter', lib('fx', 'Color', 'Filters')], ['stickers', 'Stickers', 'sticker', lib('fx', 'Stickers', 'Stickers')], ['beats', 'Beats', 'beats', lib('beats', null, 'Beats')], ['bg', 'Background', 'image', () => { L.media = 'extra'; Sheets.library('media', null, 'Backgrounds'); }], ['media', 'Files', 'media', () => { L.media = 'files'; Sheets.library('media', null, 'Files'); }]]];
   const del = ['del', 'Delete', 'trash', () => { const main = trackOf(c).name === 'Video'; Cmd.del(main); }], dup = ['dup', 'Duplicate', 'dup', () => Cmd.dup()], split = ['split', 'Split', 'split', () => Cmd.split()];

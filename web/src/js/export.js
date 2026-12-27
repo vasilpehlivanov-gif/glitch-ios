@@ -91,7 +91,7 @@ const Exporter = {
         Render.frame(p, f, canvas);
         const vf = new VideoFrame(canvas, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) });
         venc.encode(vf, { keyFrame: i % (fps * 2) === 0 }); vf.close();
-        while (venc.encodeQueueSize > 8) await new Promise(r => setTimeout(r, 4));
+        const wait0 = performance.now(); while (venc.encodeQueueSize > 8) { await new Promise(r => setTimeout(r, 4)); if (failure) throw failure; if (performance.now() - wait0 > 30000) throw new Error('The video encoder stopped answering.'); }
         if (i % 3 === 0) { opts.onProgress?.(i / total * .9, i, total); await new Promise(r => setTimeout(r)); }
       }
       await venc.flush();

@@ -36,5 +36,5 @@ async function boot() {
   } catch (e) { console.error(e); document.body.replaceChildren(el('div', { class: 'fatal' }, el('h2', {}, 'GLITCH could not start'), el('p', {}, e.message))); Native.call('failed', { text: String(e.stack || e) }).catch(() => {}); }
 }
 const typing = e => e.target.matches?.('textarea, select, input:not([type=range]):not([type=checkbox])');
-addEventListener('error', e => Native.call('log', { text: 'error: ' + (e.error?.stack || e.message) }).catch(() => {})); addEventListener('unhandledrejection', e => Native.call('log', { text: 'rejection: ' + (e.reason?.stack || e.reason) }).catch(() => {}));
+addEventListener('error', e => /ResizeObserver/.test(e.message) || Native.call('log', { text: 'error: ' + (e.error?.stack || e.message) }).catch(() => {})); addEventListener('unhandledrejection', e => Native.call('log', { text: 'rejection: ' + (e.reason?.stack || e.reason) }).catch(() => {}));
 boot();

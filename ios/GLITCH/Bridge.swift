@@ -20,6 +20,7 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply, WKNavigationDeleg
     weak var web: WKWebView?
     private var saving: [String: (FileHandle, URL, String)] = [:]
     private var picker: Picker?
+    private var films: [String: Film] = [:]
     private let haptics = UIImpactFeedbackGenerator(style: .light), notice = UINotificationFeedbackGenerator()
 
     init(bars: BarModel) { self.bars = bars }
@@ -81,7 +82,24 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply, WKNavigationDeleg
             guard let out = try await Sound.extract(try file("path")) else { return nil }
             return ["path": out]
         case "mux":
-            return ["path": try await Sound.join(video: try file("video"), audio: try file("audio"), name: text("name"))]
+            let out = try await Sound.join(video: try file("video"), audio: try file("audio"), name: text("name"))
+            return ["path": out, "size": Store.size(Store.url(out)!)]
+        case "filmStart":
+            let id = UUID().uuidString
+            films[id] = try Film(width: args["width"] as? Int ?? 0, height: args["height"] as? Int ?? 0, fps: args["fps"] as? Int ?? 30, bitrate: args["bitrate"] as? Int ?? 8_000_000)
+            files.films = films
+            return ["id": id]
+        case "filmEnd":
+            let film = films.removeValue(forKey: text("id"))
+            files.films = films
+            guard args["ok"] as? Bool == true else { film?.cancel(); return nil }
+            guard let film else { throw Problem("The video could not be written.") }
+            try await film.finish()
+            return ["path": "t/" + film.url.lastPathComponent, "size": Store.size(film.url)]
+        case "rename":
+            let url = try file("path"), new = url.deletingLastPathComponent().appendingPathComponent(UUID().uuidString.prefix(6) + " " + text("name").replacingOccurrences(of: "/", with: " "))
+            try FileManager.default.moveItem(at: url, to: new)
+            return ["path": "t/" + new.lastPathComponent]
         case "saveStart":
             let id = UUID().uuidString, clean = text("name").replacingOccurrences(of: "/", with: " "), folder = Store.temp
             let url = folder.appendingPathComponent(id.prefix(6) + " " + clean)

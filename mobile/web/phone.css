@@ -58,7 +58,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:30px;background:var
 .animbar{position:absolute;bottom:0;height:3px;background:#59e1ff;pointer-events:none}.animbar.in{left:0}.animbar.out{right:0}.animbar.loop{left:0;right:0;background:repeating-linear-gradient(90deg,#59e1ff 0 5px,#0000 5px 9px)}
 .trz{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#fff6,#0000);pointer-events:none}.kfd{position:absolute;bottom:3px;width:8px;height:8px;margin-left:-4px;background:#fff;box-shadow:0 0 0 1px #000;transform:rotate(45deg);pointer-events:none}
 .cut{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;padding:0;border-radius:8px;background:#fff;color:#000;z-index:3;box-shadow:0 2px 8px #0008}.cut::after{content:'';position:absolute;inset:-12px -4px}.cut .ic{width:15px;height:15px}.cut.on{background:var(--accent);color:#fff}
-.addRow{position:sticky;height:38px;margin-bottom:5px;border-radius:9px;background:var(--lane);color:var(--muted);font-size:13.5px;justify-content:flex-start;padding:0 12px}.addRow .ic{width:16px;height:16px}
+.ask{height:38px}.ask button{position:absolute;top:0;height:38px;border-radius:9px;background:var(--lane);color:var(--muted);font-size:13.5px;justify-content:flex-start;padding:0}.ask span{position:sticky;left:12px;display:flex;align-items:center;gap:7px;padding:0 12px}.ask .ic{width:16px;height:16px}
 .mk{position:absolute;top:24px;bottom:0;width:1px;background:#59e1ff40;pointer-events:none}.mk.user{background:#f3b84e}
 #tlSide{position:absolute;left:10px;top:33px;z-index:5}#tlSide button{width:44px;height:44px;border-radius:13px;padding:0}#tlSide .ic{width:18px;height:18px}
 #tlAdd{position:absolute;right:10px;top:33px;z-index:5;width:44px;height:44px;border-radius:13px;padding:0;background:#fff;color:#000;box-shadow:0 4px 18px #0007}
@@ -174,3 +174,4 @@ pre{white-space:pre-wrap;font:11.5px/1.5 ui-monospace,monospace;color:var(--mute
 #inspector>h3:first-child,.fxTitle h3{display:none}.sheeted #needle{opacity:0}
 .picked .cut{display:none}
 #tl:has(.picked) #tlSide{opacity:0;pointer-events:none}#tlSide,#tlAdd{transition:opacity .2s}
+#home,#prefs{-webkit-mask:linear-gradient(#0000 calc(var(--ntop) - 20px),#000 calc(var(--ntop) + 6px));mask:linear-gradient(#0000 calc(var(--ntop) - 20px),#000 calc(var(--ntop) + 6px))}

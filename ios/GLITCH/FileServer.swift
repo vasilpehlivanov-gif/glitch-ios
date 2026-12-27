@@ -34,6 +34,7 @@ enum Store {
 /// Answers glitch://localhost/... with files from the app and from the media folder, in pieces when a video asks for a range.
 final class FileServer: NSObject, WKURLSchemeHandler {
     private let queue = DispatchQueue(label: "glitch.files", qos: .userInitiated, attributes: .concurrent)
+    var films: [String: Film] = [:] // main thread only
     private var live = Set<ObjectIdentifier>() // main thread only
     private let www = Bundle.main.resourceURL!.appendingPathComponent("www", isDirectory: true)
 
@@ -41,10 +42,41 @@ final class FileServer: NSObject, WKURLSchemeHandler {
         let key = ObjectIdentifier(task)
         live.insert(key)
         let request = task.request
+        if let path = request.url?.path, path.hasPrefix("/frame/") { return frame(task, key, request, films[String(path.dropFirst(7))]) }
         queue.async { [weak self] in self?.answer(task, key, request) }
     }
 
     func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) { live.remove(ObjectIdentifier(task)) }
+
+    /// One finished picture of an export. The answer comes when it is in the file, so the page never runs ahead.
+    private func frame(_ task: WKURLSchemeTask, _ key: ObjectIdentifier, _ request: URLRequest, _ film: Film?) {
+        queue.async { [self] in
+            var problem: String?
+            do {
+                guard let film else { throw Problem("The export has ended.") }
+                guard let body = request.httpBody ?? request.httpBodyStream.map(Self.read) else { throw Problem("A picture did not arrive.") }
+                try film.add(body)
+            } catch { problem = error.localizedDescription }
+            let text = Data((problem ?? "ok").utf8)
+            _ = send(key) {
+                task.didReceive(HTTPURLResponse(url: request.url!, statusCode: problem == nil ? 200 : 500, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "text/plain; charset=utf-8", "Content-Length": "\(text.count)"])!)
+                task.didReceive(text)
+                task.didFinish()
+                live.remove(key)
+            }
+        }
+    }
+
+    private static func read(_ stream: InputStream) -> Data {
+        stream.open()
+        defer { stream.close() }
+        var data = Data(), part = [UInt8](repeating: 0, count: 1 << 20)
+        while true {
+            let n = stream.read(&part, maxLength: part.count)
+            if n <= 0 { return data }
+            data.append(part, count: n)
+        }
+    }
 
     /// Runs `work` on the main thread if the page still waits for this answer.
     private func send(_ key: ObjectIdentifier, _ work: () -> Void) -> Bool {

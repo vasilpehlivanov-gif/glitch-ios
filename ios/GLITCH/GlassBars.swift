@@ -10,7 +10,7 @@ struct GlassBars: View {
     var body: some View {
         VStack(spacing: 0) {
             if let bar = model.state.bar {
-                GlassEffectContainer(spacing: 18) {
+                GlassEffectContainer(spacing: 4) {
                     HStack(spacing: 8) {
                         ForEach(bar.left) { TopButton(item: $0, model: model, glass: glass) }
                         Spacer(minLength: 0)
@@ -23,7 +23,7 @@ struct GlassBars: View {
             }
             Spacer(minLength: 0)
             if let dock = model.state.dock {
-                GlassEffectContainer(spacing: 22) {
+                GlassEffectContainer(spacing: 4) {
                     if dock.kind == "tabs" { TabDock(dock: dock, model: model, glass: glass) } else { ToolDock(dock: dock, model: model, glass: glass) }
                 }
                 .padding(.bottom, model.insets.bottom > 0 ? -10 : 8)
@@ -85,7 +85,7 @@ private struct TabDock: View {
     var body: some View {
         ZStack(alignment: .leading) {
             Capsule()
-                .fill(.primary.opacity(0.11))
+                .fill(.primary.opacity(0.15))
                 .frame(width: item.width, height: item.height)
                 .scaleEffect(finger == nil ? 1 : 1.12)
                 .offset(x: dropX)
