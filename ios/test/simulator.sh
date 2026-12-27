@@ -7,7 +7,7 @@ ID=$(xcrun simctl list devices available -j | python3 -c "
 import json,sys
 best=[]
 for run,l in json.load(sys.stdin)['devices'].items():
-    if 'iOS-26' in run:
+    if 'iOS-2' in run and int(run.split('iOS-')[1].split('-')[0]) >= 26:
         v=tuple(int(x) for x in run.split('iOS-')[1].split('-'))
         best+=[(v,'17 Pro' in d['name'] and 'Max' not in d['name'],d['name'],d['udid']) for d in l if d['name'].startswith('iPhone')]
 b=sorted(best)[-1]; print(b[3]); print(b[2],b[0],file=sys.stderr)")
