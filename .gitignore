@@ -1,0 +1,8 @@
+build/
+build-sim/
+Payload/
+out/
+show/
+ios/GLITCH/www/
+mobile/dist/
+.DS_Store

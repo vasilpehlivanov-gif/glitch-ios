@@ -1,0 +1,67 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		61C7A0000000000000000002 /* BarModel.swift */ = {isa = PBXBuildFile; fileRef = 61C7A0000000000000000001; };
+		61C7A0000000000000000001 /* BarModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BarModel.swift"; sourceTree = "<group>"; };
+		61C7A0000000000000000004 /* Bridge.swift */ = {isa = PBXBuildFile; fileRef = 61C7A0000000000000000003; };
+		61C7A0000000000000000003 /* Bridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bridge.swift"; sourceTree = "<group>"; };
+		61C7A0000000000000000006 /* EditorView.swift */ = {isa = PBXBuildFile; fileRef = 61C7A0000000000000000005; };
+		61C7A0000000000000000005 /* EditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EditorView.swift"; sourceTree = "<group>"; };
+		61C7A0000000000000000008 /* FileServer.swift */ = {isa = PBXBuildFile; fileRef = 61C7A0000000000000000007; };
+		61C7A0000000000000000007 /* FileServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FileServer.swift"; sourceTree = "<group>"; };
+		61C7A000000000000000000A /* GlassBars.swift */ = {isa = PBXBuildFile; fileRef = 61C7A0000000000000000009; };
+		61C7A0000000000000000009 /* GlassBars.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GlassBars.swift"; sourceTree = "<group>"; };
+		61C7A000000000000000000C /* GlitchApp.swift */ = {isa = PBXBuildFile; fileRef = 61C7A000000000000000000B; };
+		61C7A000000000000000000B /* GlitchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GlitchApp.swift"; sourceTree = "<group>"; };
+		61C7A000000000000000000E /* SelfTest.swift */ = {isa = PBXBuildFile; fileRef = 61C7A000000000000000000D; };
+		61C7A000000000000000000D /* SelfTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SelfTest.swift"; sourceTree = "<group>"; };
+		61C7A0000000000000000010 /* Assets.xcassets */ = {isa = PBXBuildFile; fileRef = 61C7A000000000000000000F; };
+		61C7A000000000000000000F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
+		61C7A0000000000000000012 /* AppIcon.icon */ = {isa = PBXBuildFile; fileRef = 61C7A0000000000000000011; };
+		61C7A0000000000000000011 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = "AppIcon.icon"; sourceTree = "<group>"; };
+		61C7A0000000000000000014 /* www */ = {isa = PBXBuildFile; fileRef = 61C7A0000000000000000013; };
+		61C7A0000000000000000013 /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "www"; sourceTree = "<group>"; };
+		61C7A0000000000000000017 /* GLITCH.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GLITCH.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		61C7A0000000000000000018 = {isa = PBXGroup; children = (61C7A0000000000000000019, 61C7A000000000000000001A); sourceTree = "<group>"; };
+		61C7A0000000000000000019 /* GLITCH */ = {isa = PBXGroup; children = (
+				61C7A0000000000000000001 /* BarModel.swift */,
+				61C7A0000000000000000003 /* Bridge.swift */,
+				61C7A0000000000000000005 /* EditorView.swift */,
+				61C7A0000000000000000007 /* FileServer.swift */,
+				61C7A0000000000000000009 /* GlassBars.swift */,
+				61C7A000000000000000000B /* GlitchApp.swift */,
+				61C7A000000000000000000D /* SelfTest.swift */,
+				61C7A000000000000000000F /* Assets.xcassets */,
+				61C7A0000000000000000011 /* AppIcon.icon */,
+				61C7A0000000000000000013 /* www */,
+			); path = GLITCH; sourceTree = "<group>"; };
+		61C7A000000000000000001A /* Products */ = {isa = PBXGroup; children = (61C7A0000000000000000017); name = Products; sourceTree = "<group>"; };
+		61C7A000000000000000001B = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+				61C7A0000000000000000002 /* BarModel.swift */,
+				61C7A0000000000000000004 /* Bridge.swift */,
+				61C7A0000000000000000006 /* EditorView.swift */,
+				61C7A0000000000000000008 /* FileServer.swift */,
+				61C7A000000000000000000A /* GlassBars.swift */,
+				61C7A000000000000000000C /* GlitchApp.swift */,
+				61C7A000000000000000000E /* SelfTest.swift */,
+			); runOnlyForDeploymentPostprocessing = 0; };
+		61C7A000000000000000001C = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
+				61C7A0000000000000000010 /* Assets.xcassets */,
+				61C7A0000000000000000012 /* AppIcon.icon */,
+				61C7A0000000000000000014 /* www */,
+			); runOnlyForDeploymentPostprocessing = 0; };
+		61C7A000000000000000001D = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		61C7A0000000000000000016 /* GLITCH */ = {isa = PBXNativeTarget; buildConfigurationList = 61C7A000000000000000001F; buildPhases = (61C7A000000000000000001B, 61C7A000000000000000001D, 61C7A000000000000000001C); buildRules = (); dependencies = (); name = GLITCH; productName = GLITCH; productReference = 61C7A0000000000000000017; productType = "com.apple.product-type.application"; };
+		61C7A0000000000000000015 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2600; }; buildConfigurationList = 61C7A000000000000000001E; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = 61C7A0000000000000000018; productRefGroup = 61C7A000000000000000001A; projectDirPath = ""; projectRoot = ""; targets = (61C7A0000000000000000016); };
+		61C7A0000000000000000020 = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; TARGETED_DEVICE_FAMILY = "1,2"; ALWAYS_SEARCH_USER_PATHS = NO; ENABLE_USER_SCRIPT_SANDBOXING = YES; SWIFT_EMIT_LOC_STRINGS = NO; ONLY_ACTIVE_ARCH = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; ENABLE_TESTABILITY = YES; }; name = Debug; };
+		61C7A0000000000000000021 = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; TARGETED_DEVICE_FAMILY = "1,2"; ALWAYS_SEARCH_USER_PATHS = NO; ENABLE_USER_SCRIPT_SANDBOXING = YES; SWIFT_EMIT_LOC_STRINGS = NO; SWIFT_OPTIMIZATION_LEVEL = "-O"; SWIFT_COMPILATION_MODE = wholemodule; VALIDATE_PRODUCT = YES; }; name = Release; };
+		61C7A0000000000000000022 = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_NAME = GLITCH; PRODUCT_BUNDLE_IDENTIFIER = app.glitch.editor; MARKETING_VERSION = 1.0; CURRENT_PROJECT_VERSION = 1; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; GENERATE_INFOPLIST_FILE = YES; CODE_SIGN_STYLE = Automatic; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; INFOPLIST_FILE = "GLITCH-Info.plist"; INFOPLIST_KEY_CFBundleDisplayName = GLITCH; INFOPLIST_KEY_UILaunchScreen_Generation = NO; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UIRequiresFullScreen = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "GLITCH saves your finished videos to Photos."; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photo-video"; INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO; ENABLE_PREVIEWS = NO; SWIFT_STRICT_CONCURRENCY = minimal;}; name = Debug; };
+		61C7A0000000000000000023 = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_NAME = GLITCH; PRODUCT_BUNDLE_IDENTIFIER = app.glitch.editor; MARKETING_VERSION = 1.0; CURRENT_PROJECT_VERSION = 1; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; GENERATE_INFOPLIST_FILE = YES; CODE_SIGN_STYLE = Automatic; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; INFOPLIST_FILE = "GLITCH-Info.plist"; INFOPLIST_KEY_CFBundleDisplayName = GLITCH; INFOPLIST_KEY_UILaunchScreen_Generation = NO; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UIRequiresFullScreen = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "GLITCH saves your finished videos to Photos."; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photo-video"; INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO; ENABLE_PREVIEWS = NO; SWIFT_STRICT_CONCURRENCY = minimal;}; name = Release; };
+		61C7A000000000000000001E = {isa = XCConfigurationList; buildConfigurations = (61C7A0000000000000000020, 61C7A0000000000000000021); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		61C7A000000000000000001F = {isa = XCConfigurationList; buildConfigurations = (61C7A0000000000000000022, 61C7A0000000000000000023); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = 61C7A0000000000000000015;
+}

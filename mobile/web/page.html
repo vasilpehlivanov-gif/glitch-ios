@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>GLITCH</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<section id="editor" aria-label="Editor">
+  <div id="stageWrap">
+    <div id="stage"><canvas id="preview"></canvas><div id="handles"></div></div>
+    <div id="empty"><button id="emptyImport" class="primary">Add a video or photo</button></div>
+    <div id="status" role="status"></div>
+  </div>
+  <div id="transport"></div>
+  <div id="tl">
+    <div id="scroll"><div id="lanes"></div></div>
+    <i id="needle"></i>
+    <div id="tlSide"></div>
+    <button id="tlAdd" aria-label="Add a video or photo"></button>
+  </div>
+</section>
+<section id="sheet" class="glass" aria-label="Tools" hidden>
+  <div id="grab"><i></i></div>
+  <div id="sheetHead"><b id="sheetTitle"></b><span class="grow"></span><button id="sheetFind" class="ib" aria-label="Search"></button><button id="sheetDone" class="round" aria-label="Done"></button></div>
+  <div id="library">
+    <div id="searchBox" hidden><input id="search" type="search" aria-label="Search" autocomplete="off" autocorrect="off"></div>
+    <div id="cats"></div>
+    <div id="libHead"></div>
+    <div id="libBody"></div>
+  </div>
+  <div id="inspector" hidden></div>
+</section>
+<div id="home" hidden></div>
+<div id="explore" class="page" hidden></div>
+<div id="prefs" class="page" hidden></div>
+<header id="webBar"></header>
+<nav id="webDock"></nav>
+<div id="exportView" hidden></div>
+<div id="spare" hidden><input id="pname"><span id="save"></span><select id="aspect"></select><div id="tabs"></div><button id="bSnap"></button><button id="bLoop"></button><button id="bBefore"></button><button id="bSafe"></button><select id="quality"></select><input id="zoom" type="range"><button id="bUndo2"></button><div id="top"><div class="brand"></div></div></div>
+<div id="tip" role="tooltip" popover="manual"></div>
+<div id="toast" aria-live="polite" popover="manual"></div>
+<div id="menu"></div>
+<dialog id="dlg"></dialog>
+<div id="loading" hidden></div>
+<div id="splash"></div>
+<script>/*JS*/</script>
+</body>
+</html>

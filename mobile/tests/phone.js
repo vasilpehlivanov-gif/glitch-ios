@@ -1,0 +1,13 @@
+/* Shared start for the phone tests: Chromium pretending to be an iPhone. */
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+const DIST = path.join(__dirname, '../dist'), TYPES = { html: 'text/html', ttf: 'font/ttf', otf: 'font/otf', txt: 'text/plain' };
+exports.start = async ({ query = '', theme = 'dark', init, skip = true } = {}) => {
+  const srv = http.createServer((q, r) => { const f = path.join(DIST, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[f.split('.').pop()] || 'application/octet-stream' }); r.end(b); }); }); await new Promise(k => srv.listen(0, k));
+  const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: theme, acceptDownloads: true }), page = await ctx.newPage(), errors = [];
+  page.on('pageerror', e => errors.push('pageerror ' + (e.stack || e.message).slice(0, 700))); page.on('console', m => { if (m.type() === 'error') errors.push('console ' + m.text().slice(0, 500)); });
+  if (init) await page.addInitScript(init); await page.addInitScript(`addEventListener('DOMContentLoaded',()=>{document.documentElement.style.setProperty('--ntop','59px');document.documentElement.style.setProperty('--nbottom','34px')})`);
+  await page.goto(`http://localhost:${srv.address().port}/${query}`); const S = (js, a) => page.evaluate(js, a);
+  const ready = () => page.waitForFunction(() => document.body.dataset.ready && !document.querySelector('#splash'), null, { timeout: 60000 }); if (skip) { await page.waitForFunction(() => document.body.dataset.ready || document.querySelector('.fatal'), null, { timeout: 60000 }); await page.mouse.click(200, 400); await ready(); await page.waitForTimeout(900); }
+  let n = 0, bad = 0; const ok = (name, v, more = '') => { n++; if (!v) bad++; console.log(v ? '  ok ' : '  NO ', name, more); };
+  return { page, S, ok, errors, ready, async end() { console.log(`${n - bad}/${n} ok, ${errors.length} errors`); errors.slice(0, 12).forEach(e => console.log(e)); await browser.close(); srv.close(); process.exit(bad || errors.length ? 1 : 0); }, tapId: async id => { await page.tap(`[data-id="${id}"]`); await page.waitForTimeout(450); }, pick: async (sel, files) => { const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.tap(sel)]); await fc.setFiles(files); } };
+};

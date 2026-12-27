@@ -1,0 +1,54 @@
+name: Build GLITCH for iPhone
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare the app files
+        run: |
+          mkdir -p out
+          python3 tools/build_mobile.py ios/GLITCH/www
+          python3 tools/make_xcodeproj.py
+          xcodebuild -version | tee out/versions.txt
+      - name: Build the iPhone app
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/GLITCH.xcodeproj -scheme GLITCH -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 | tee out/build-iphone.log | grep -E "error:|warning: .*GLITCH|BUILD" || { grep -E "error|failed" out/build-iphone.log | head -40; exit 1; }
+          rm -rf Payload && mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/GLITCH.app Payload/
+          rm -rf Payload/GLITCH.app/_CodeSignature
+          zip -qry9 out/GLITCH.ipa Payload
+          ls -la out Payload/GLITCH.app
+      - name: Try it in the iPhone simulator
+        if: always()
+        continue-on-error: true
+        run: bash ios/test/simulator.sh
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: GLITCH
+          path: out
+      - name: Show the results on the test-results branch
+        if: always()
+        run: |
+          mkdir -p show && cp -R out/. show/ && rm -f show/GLITCH.ipa
+          cd show && git init -q -b test-results && git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add -A && git commit -qm "Results of ${GITHUB_SHA}" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" test-results
+      - name: Put the app on the Releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "GLITCH for iPhone" --notes "Download GLITCH.ipa and install it with AltStore, SideStore or Sideloadly. Needs iOS 17 or newer. Liquid Glass needs iOS 26."
+          gh release upload latest out/GLITCH.ipa --clobber

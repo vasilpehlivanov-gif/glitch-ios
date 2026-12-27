@@ -1,0 +1,9 @@
+{
+  "fill" : { "linear-gradient" : [ "extended-srgb:0.13000,0.12000,0.20000,1.00000", "extended-srgb:0.02000,0.02000,0.04000,1.00000" ] },
+  "groups" : [
+    { "layers" : [ { "image-name" : "white.png", "name" : "white" } ], "shadow" : { "kind" : "neutral", "opacity" : 0.5 }, "specular" : true, "translucency" : { "enabled" : false, "value" : 0.5 } },
+    { "layers" : [ { "image-name" : "red.png", "name" : "red" } ], "shadow" : { "kind" : "layer-color", "opacity" : 0.5 }, "specular" : true, "translucency" : { "enabled" : true, "value" : 0.3 } },
+    { "layers" : [ { "image-name" : "cyan.png", "name" : "cyan" } ], "shadow" : { "kind" : "layer-color", "opacity" : 0.5 }, "specular" : true, "translucency" : { "enabled" : true, "value" : 0.3 } }
+  ],
+  "supported-platforms" : { "circles" : [ "watchOS" ], "squares" : "shared" }
+}
