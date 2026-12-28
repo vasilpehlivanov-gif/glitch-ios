@@ -1,0 +1,18 @@
+log seek 0.00 did not answer, try 2
+log seek 0.00 did not answer, try 2
+log seek 0.00 did not answer, try 3
+log seek 0.00 did not answer, try 3
+log clips 0+120 120+90 210+120
+log from the start
+log   5:0.07:163 16:0.04:163 27:0.03:163 37:0.03:163 46:0.01:163 58:0.00s:162 68:-0.33s:162 77:-0.63s:162 88:-1.00s:162 91:-1.10s:162 163:-1.43pr0:0
+log from the middle
+log seek 1.44 did not answer, try 2
+log seek 1.44 did not answer, try 3
+log   66:-0.27s:162 78:-0.67s:162 87:-0.97s:162 97:-1.30s:162 108:-1.67s:162 118:-2.00s:162 129:-0.30pr0:0 140:-0.67pr0:0 149:-0.97pr0:0 159:-1.30pr0:0 171:-1.70pr0:0 180:-2.00pr0:0 240:-1.00pr0:0
+log seek 1.44 did not answer, try 4
+log with an effect, q 0.5
+log   0:1.93sp:0 0:1.93sp:0 0:1.93sp:0 0:1.93sp:0 41:0.57s:162 54:0.13s:162 69:-0.37s:162 81:-0.77s:162 91:-1.10s:162 103:-1.50s:162 113:-1.83s:162 124:-0.13pr0:0 134:-0.47pr0:0 145:-0.83pr0:0
+log q 0.5
+log seek 1.44 did not answer, try 5
+log export {"seconds":11,"blob":{"size":750955},"path":"t/7BE849 a.mp4","name":"a.mp4","film":true} 66569
+log END
