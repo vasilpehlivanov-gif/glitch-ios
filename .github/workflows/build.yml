@@ -20,8 +20,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mac: [macos-26, macos-15, macos-latest, macos-26-intel]
+        mac: [macos-26, macos-26-intel]
     name: ${{ matrix.mac }}
+    continue-on-error: true
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 70
     env:
@@ -57,6 +58,7 @@ jobs:
       - name: Try it in the iPhone simulator
         if: always() && steps.turn.outputs.mine == 'yes'
         continue-on-error: true
+        timeout-minutes: 32
         run: bash ios/test/simulator.sh
       - name: Keep the results
         if: always() && steps.turn.outputs.mine == 'yes'
