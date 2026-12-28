@@ -83,7 +83,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && FX
 /* Moving inside a video. If iOS forgets to answer, ask again, then open the video again. */
 Render.seek = async function (v, t) {
   const once = (at, ms) => new Promise((res, rej) => {
-    const end = e => { clearTimeout(to); v.removeEventListener('seeked', ok); v.removeEventListener('loadedmetadata', again); v.removeEventListener('error', bad); e ? rej(e) : res(); }, to = setTimeout(() => end(new Error('slow')), ms), ok = () => { if (v.readyState >= 2) end(); }, bad = () => v.error && end(new Error('This video could not be decoded.')), again = () => { v.currentTime = at; };
+    const end = e => { clearTimeout(to); v.removeEventListener('seeked', ok); v.removeEventListener('loadedmetadata', again); v.removeEventListener('error', bad); e ? rej(e) : res(); }, to = setTimeout(() => setTimeout(() => end(new Error('slow')), 400), ms) /* a second look: the page itself may have been busy */, ok = () => { if (v.readyState >= 2) end(); }, bad = () => v.error && end(new Error('This video could not be decoded.')), again = () => { v.currentTime = at; };
     v.addEventListener('seeked', ok); v.addEventListener('error', bad); if (v.readyState < 1) v.addEventListener('loadedmetadata', again); else v.currentTime = at;
   });
   if (v.sync) v.sync.wait = false; if (!v.paused && !v.seeking) { v.pause(); await new Promise(r => setTimeout(r, 40)); } if (v.seeking) await new Promise(r => { const f = () => { clearTimeout(to); v.removeEventListener('seeked', f); r(); }, to = setTimeout(f, 1500); v.addEventListener('seeked', f); }); t = clamp(t, 0, Math.max(0, (v.duration || t) - .001)); if (v.readyState >= 2 && !v.seeking && Math.abs(v.currentTime - t) < .004) return; let last;
