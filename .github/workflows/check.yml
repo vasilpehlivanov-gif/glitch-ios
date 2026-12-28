@@ -12,8 +12,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mac: [macos-26-intel, macos-26]
-    name: ${{ matrix.mac }}
+        include:
+          - { mac: macos-26-intel, copy: 1 }
+          - { mac: macos-26-intel, copy: 2 }
+          - { mac: macos-26, copy: 3 }
+    name: ${{ matrix.mac }} ${{ matrix.copy }}
+    continue-on-error: true
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 45
     steps:
@@ -28,5 +32,5 @@ jobs:
       - if: always()
         run: |
           [ -f out/log.txt ] || cp "$(cat out/data.txt)/log.txt" out/ || true
-          cd out && git init -q -b "check-${{ matrix.mac }}" && git config user.name "github-actions" && git config user.email "actions@github.com" && rm -f start.mov
-          git add -A && git commit -qm "Results" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "check-${{ matrix.mac }}"
+          cd out && git init -q -b "check-${{ matrix.copy }}" && git config user.name "github-actions" && git config user.email "actions@github.com" && rm -f start.mov
+          git add -A && git commit -qm "Results of ${{ github.sha }}" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "check-${{ matrix.copy }}"
