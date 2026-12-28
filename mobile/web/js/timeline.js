@@ -85,6 +85,8 @@ function layoutStage() { const w = $('#stageWrap'), s = $('#stage'); if (!S.p ||
 Cmd.zoomTo = v => { S.ppf = clamp(v, .12, 26); drawTimeline(); };
 Cmd.fitZoom = () => { const d = Core.duration(S.p), w = $('#scroll').clientWidth || innerWidth; S.ppf = clamp(d ? Math.max(w * 1.3 / d, 1.1) : 2.4, .12, 5); drawTimeline(); };
 
+/* While a video jumps it has no picture for a moment. The last one is shown meanwhile, so nothing flashes black. */
+function keepPicture(v) { if (v.readyState < 2 || v.seeking || !v.videoWidth) return; const c = v.snap || document.createElement('canvas'), k = Math.min(1, 960 / Math.max(v.videoWidth, v.videoHeight)), w = Math.round(v.videoWidth * k), h = Math.round(v.videoHeight * k); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } c.getContext('2d').drawImage(v, 0, 0, w, h); v.snap = c; }
 /* Keeps the playing videos on the project's clock. Seeking on a phone is slow, so small differences are caught up by playing a little faster or slower. */
 function syncVideos() {
   const active = new Set(), now = performance.now(), fps = S.p.fps;
@@ -93,12 +95,12 @@ function syncVideos() {
     const v = Render.video(c), t = Render.sourceTime(S.p, c, S.f), y = v.sync || (v.sync = { at: -1e9, lag: .1, wait: false }); active.add(v); if (v.readyState < 1) continue;
     if (y.wait && !v.seeking) { y.wait = false; y.lag = clamp((y.lag + (now - y.at) / 1000) / 2, .03, 1.2); }
     if (c.freeze || t >= a.duration - .05) { if (!v.paused) v.pause(); if (Math.abs(v.currentTime - t) > .05 && !v.seeking) v.currentTime = Math.min(t, a.duration - .05); continue; }
-    const off = t - v.currentTime, jump = v.paused ? .06 : .35; if (Math.abs(off) > jump && !v.seeking && now - y.at > (v.paused ? 0 : 1000)) { v.currentTime = Math.min(t + (v.paused ? .02 : y.lag * c.speed), a.duration - .05); y.at = now; y.wait = true; }
+    const off = t - v.currentTime, jump = v.paused ? .06 : Math.max(.35, y.lag * 1.2); if (Math.abs(off) > jump && !v.seeking && now - y.at > (v.paused ? 0 : Math.max(1000, y.lag * 3500))) { keepPicture(v); v.currentTime = Math.min(t + (v.paused ? .02 : y.lag * c.speed), a.duration - .05); y.at = now; y.wait = true; }
     const rate = clamp(c.speed * (Math.abs(off) > .045 && Math.abs(off) <= .5 ? 1 + clamp(off * .7, -.2, .25) : 1), .0625, 16); if (Math.abs(v.playbackRate - rate) > .035 * c.speed) v.playbackRate = rate; if (v.paused) v.play().catch(() => {});
   }
   /* open the next clip early and put it on its first picture */
   for (const c of S.p.clips) if (c.kind === 'media' && c.start > S.f && c.start - S.f < fps * 1.6 && Media.get(c.assetId) && Core.asset(S.p, c.assetId).type === 'video') {
-    const v = Render.video(c), t = c.in / fps; active.add(v); if (v.readyState >= 1 && !v.seeking) { if (!v.paused) v.pause(); if (Math.abs(v.currentTime - t) > .05) v.currentTime = t; }
+    const v = Render.video(c), t = c.in / fps; active.add(v); if (v.readyState >= 1 && !v.seeking) { if (!v.paused) v.pause(); if (Math.abs(v.currentTime - t) > .05) v.currentTime = t; else if (v.snapAt !== t) { keepPicture(v); v.snapAt = t; } }
   }
   for (const m of Media.values()) for (const v of m.el.values()) if (!active.has(v) && !v.paused) v.pause();
 }

@@ -72,7 +72,7 @@ if (window.NO_CANVAS_FILTER) {
     if (tag === 'video') {
       n.playsInline = true; n.muted = true; n.crossOrigin = 'anonymous'; n.setAttribute('playsinline', ''); n.setAttribute('muted', ''); const play = n.play; let asked = false; n.play = function () { asked = true; return play.call(n); };
       /* only if no picture came by itself, and never when somebody has started the video meanwhile */
-      n.addEventListener('loadedmetadata', () => setTimeout(() => { if (n.readyState < 2 && n.paused && !asked && n.src) play.call(n).then(() => { if (!asked) n.pause(); }, () => {}); }, 800), { once: true });
+      n.addEventListener('loadedmetadata', () => setTimeout(() => { if (n.readyState < 2 && n.paused && !asked && !n.seeking && n.src) play.call(n).then(() => { if (!asked) n.pause(); }, () => {}); }, 2500), { once: true });
     }
     return n;
   };

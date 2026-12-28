@@ -120,7 +120,7 @@ const Render = {
       let src = null, sw = 0, sh = 0;
       if (!a || !m) { g.fillStyle = '#2a0d14'; g.fillRect(0, 0, W, H); g.fillStyle = '#ff647c'; g.font = `${H / 18}px sans-serif`; g.textAlign = 'center'; g.fillText('Media offline: ' + (a ? a.name : '?'), W / 2, H / 2); }
       else if (a.type === 'image') { src = m.img; sw = src.naturalWidth; sh = src.naturalHeight; }
-      else { src = this.video(c); sw = src.videoWidth; sh = src.videoHeight; if (src.readyState < 2) src = null; }
+      else { src = this.video(c); sw = src.videoWidth; sh = src.videoHeight; if (src.snap && S.playing && (src.readyState < 2 || src.seeking)) { sw = src.snap.width; sh = src.snap.height; src = src.snap; } else if (src.readyState < 2) src = null; }
       if (src && sw) {
         const k = c.fit === 'fill' ? Math.max(W / sw, H / sh) : c.fit === 'stretch' ? 0 : Math.min(W / sw, H / sh);
         const dw = k ? sw * k : W, dh = k ? sh * k : H;
