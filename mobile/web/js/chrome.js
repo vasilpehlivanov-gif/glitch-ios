@@ -11,7 +11,7 @@ const Chrome = {
   /* items: [id, label, icon, run, {on, off, text}] */
   pack(list) { return list.filter(Boolean).map(([id, label, ic, run, o = {}]) => { this.act[id] = run; return { id, label, icon: ic, sf: TOOL_ICONS[ic] || 'circle', on: !!o.on, off: !!o.off, main: !!o.main, wide: !!o.wide }; }); },
   update() { if (!this.wait) this.wait = requestAnimationFrame(() => { this.wait = 0; this.send(); }); },
-  covered: () => $('#dlg').open || Loading.on || !!$('#splash') || !$('#exportView').hidden || !$('#loading').hidden,
+  covered: () => $('#menu').style.display === 'block' || $('#dlg').open || Loading.on || !!$('#splash') || !$('#exportView').hidden || !$('#loading').hidden,
   send() {
     this.act = {}; let bar = null, dock = null; const cover = this.covered(), page = Home.open ? Home.tab : 'editor', sheet = !$('#sheet').hidden;
     if (!cover) {

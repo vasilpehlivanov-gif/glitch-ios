@@ -68,10 +68,14 @@ function sparePlayers(p, f) {
   const l = []; for (const m of Media.values()) for (const [id, v] of m.el) { const c = Core.clip(p, id); l.push({ m, id, v, d: !c ? 1e9 : f < c.start ? c.start - f : Math.max(0, f - c.start - c.dur) }); }
   if (l.length > 6) for (const x of l.sort((a, b) => a.d - b.d).slice(6)) if (x.d > p.fps) { x.v.pause(); x.v.removeAttribute('src'); x.v.load(); x.m.el.delete(x.id); }
 }
-{ const prep = Render.prepare; Render.prepare = function (p, f, ...a) { sparePlayers(p, f); return prep.call(this, p, f, ...a); }; }
+{ const prep = Render.prepare; Render.prepare = async function (p, f, ...a) { sparePlayers(p, f); if (FX.gl?.isContextLost()) await FX.recover(); return prep.call(this, p, f, ...a); }; }
 /* files made here (a project copy) go to the share sheet */
 function download(blob, name) { if (Native.on) return void toPhone(blob, name).then(path => Native.call('share', { path })).catch(fail); const a = el('a', { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
 /* shown while the phone copies what was picked */
 let busyNote = null;
 window.glitchBusy = () => { if (!busyNote) busyNote = pushToast(el('div', { class: 'work' }, 'Getting your files'), 0); };
 { const pick = pickFiles; pickFiles = async (k, m) => { try { return await pick(k, m); } finally { if (busyNote) { dropToast(busyNote); busyNote = null; } } }; }
+
+/* iOS can take the graphics memory away, for example in the background. Then everything is set up again. */
+FX.recover = async function () { for (let i = 0; i < 12 && this.gl.isContextLost(); i++) await new Promise(r => setTimeout(r, 100)); if (this.gl.isContextLost()) { this.lost = false; this.init(); } if (S.p && !exporting) seekShow(); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden && FX.gl?.isContextLost()) FX.recover(); }); setInterval(() => { if (!document.hidden && !FX.busy && FX.gl?.isContextLost()) { FX.busy = true; FX.recover().finally(() => FX.busy = false); } }, 1500);

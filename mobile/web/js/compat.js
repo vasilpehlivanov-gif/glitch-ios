@@ -38,7 +38,7 @@ const Filters = {
   },
   /* source canvas in, filtered canvas out. Blur works on a smaller copy: it is soft anyway. */
   run(src, w, h, text) {
-    if (!this.gl && this.init() === false) return src;
+    if (this.gl?.isContextLost()) this.gl = null; if (!this.gl && this.init() === false) return src;
     const { steps, blur } = this.parse(text), gl = this.gl, cv = this.cv, k = blur > 6 ? Math.min(1, 6 / blur) : 1, W = Math.max(2, Math.round(w * k)), H = Math.max(2, Math.round(h * k)), s = blur * k; if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     gl.viewport(0, 0, W, H); gl.disable(gl.BLEND); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tex[0]); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
     const pass = (p, from, to, set) => { gl.bindFramebuffer(gl.FRAMEBUFFER, to == null ? null : this.fb); if (to != null) { gl.bindTexture(gl.TEXTURE_2D, this.tex[to]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.tex[to], 0); } gl.useProgram(p); gl.bindTexture(gl.TEXTURE_2D, this.tex[from]); set(n => gl.getUniformLocation(p, n)); gl.drawArrays(gl.TRIANGLES, 0, 3); };
@@ -69,7 +69,7 @@ if (window.NO_CANVAS_FILTER) {
   const make = Document.prototype.createElement;
   Document.prototype.createElement = function (tag, o) {
     const n = make.call(this, tag, o);
-    if (tag === 'video') { n.playsInline = true; n.muted = true; n.setAttribute('playsinline', ''); n.setAttribute('muted', ''); n.addEventListener('loadedmetadata', () => { if (n.readyState < 2) n.play().then(() => n.pause(), () => {}); }, { once: true }); }
+    if (tag === 'video') { n.playsInline = true; n.muted = true; n.setAttribute('playsinline', ''); n.setAttribute('muted', ''); n.addEventListener('loadedmetadata', () => { if (n.readyState < 2 && n.paused) { n.priming = true; n.play().then(() => { if (n.priming) n.pause(); n.priming = false; }, () => n.priming = false); } }, { once: true }); }
     return n;
   };
 }

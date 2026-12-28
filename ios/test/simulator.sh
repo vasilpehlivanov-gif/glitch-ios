@@ -19,7 +19,10 @@ xcrun simctl ui "$ID" appearance dark
 xcrun simctl status_bar "$ID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
 DATA=$(xcrun simctl get_app_container "$ID" app.glitch.editor data)/Documents
 mkdir -p "$DATA/Media" && cp ios/test/*.mp4 ios/test/*.wav "$DATA/Media/" && cp ios/test/test.js "$DATA/"
+xcrun simctl io "$ID" recordVideo --codec h264 --force out/start.mov >/dev/null 2>&1 & REC=$!
+sleep 3
 xcrun simctl launch "$ID" app.glitch.editor
+(sleep 22; kill -INT $REC) &
 for _ in $(seq 1 3600); do
   if [ -f "$DATA/shot-want" ]; then
     N=$(cat "$DATA/shot-want"); rm -f "$DATA/shot-want"
@@ -33,6 +36,7 @@ xcrun simctl io "$ID" screenshot out/shots/99-last.png >/dev/null 2>&1
 xcrun simctl spawn "$ID" log show --last 12m --predicate 'process == "GLITCH" AND (messageType == error OR messageType == fault OR eventMessage CONTAINS "GLITCH")' --style compact 2>/dev/null | tail -150 > out/system.log
 for f in "$(dirname "$DATA")"/tmp/glitch/*GLITCH*.mp4 "$(dirname "$DATA")"/tmp/glitch/*.mp4; do [ -f "$f" ] && [ "$(stat -f%z "$f")" -lt 40000000 ] && cp "$f" out/exported.mp4; done
 for f in out/shots/*.png; do sips -Z 1400 -s format jpeg -s formatOptions 82 "$f" --out "${f%.png}.jpg" >/dev/null 2>&1 && rm "$f"; done
+xcrun simctl terminate "$ID" app.glitch.editor; sleep 4; xcrun simctl io "$ID" screenshot out/icon.png >/dev/null 2>&1
 xcrun simctl shutdown "$ID"
 cat out/log.txt
 grep -q "^log END" out/log.txt && ! grep -q "^log NO" out/log.txt

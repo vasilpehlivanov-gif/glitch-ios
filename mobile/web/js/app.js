@@ -29,10 +29,10 @@ async function boot() {
   try {
     FX.init(); Fonts.init(); Fonts.onLoad = () => { if (S.p && !Home.open) seekShow(); }; initBars(); initTips(); Motion.init(); initStage(); initPinch(); initTimeline(); Sheets.init(); applyLook(); S.q = .5; S.snap = opt('snap'); S.loop = false; S.tab = 'fx'; S.ppf = 2.4;
     setProjectQuiet(Core.newProject('Untitled Project', '9:16', opt('fps')));
-    new MutationObserver(() => Chrome.update()).observe($('#dlg'), { attributes: true, attributeFilter: ['open'] }); new MutationObserver(() => Chrome.update()).observe($('#loading'), { attributes: true, attributeFilter: ['hidden'] });
+    new MutationObserver(() => Chrome.update()).observe($('#menu'), { attributes: true, attributeFilter: ['style'] }); new MutationObserver(() => Chrome.update()).observe($('#dlg'), { attributes: true, attributeFilter: ['open'] }); new MutationObserver(() => Chrome.update()).observe($('#loading'), { attributes: true, attributeFilter: ['hidden'] });
     addEventListener('resize', () => { layoutStage(); if (!Home.open) drawTimeline(); }); const vv = window.visualViewport; if (vv) { const fit = () => document.documentElement.style.setProperty('--kb', Math.max(0, innerHeight - vv.height - vv.offsetTop) + 'px'); vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
     document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); if (hasWork()) autosave(); } }); document.addEventListener('gesturestart', e => e.preventDefault()); addEventListener('contextmenu', e => { if (!typing(e)) e.preventDefault(); });
-    await Projects.migrate().catch(() => {}); await Native.call('ready').then(r => r && window.glitchInsets(r)).catch(() => {}); await Home.show(); document.body.dataset.ready = '1'; await Splash.play(); Chrome.update();
+    navigator.storage?.persist?.().catch(() => {}); await Projects.migrate().catch(() => {}); await Native.call('ready').then(r => r && window.glitchInsets(r)).catch(() => {}); await Home.show(); document.body.dataset.ready = '1'; await Splash.play(); Chrome.update();
   } catch (e) { console.error(e); document.body.replaceChildren(el('div', { class: 'fatal' }, el('h2', {}, 'GLITCH could not start'), el('p', {}, e.message))); Native.call('failed', { text: String(e.stack || e) }).catch(() => {}); }
 }
 const typing = e => e.target.matches?.('textarea, select, input:not([type=range]):not([type=checkbox])');

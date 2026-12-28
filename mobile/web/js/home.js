@@ -59,3 +59,8 @@ const Prefs = {
   }
 };
 ICONS.right = 'M9 5l7 7-7 7';
+
+/* ---------- help, in touch words ---------- */
+Keys.label = id => ({ marker: 'Beats, Tap tempo' }[id] || ACTIONS.find(a => a[0] === id)?.[1] || '');
+const TOUCH = [['move', 'Move through the video', 'Slide the timeline with one finger. The needle stays in the middle.'], ['zoomIn', 'See more or less time', 'Pinch the timeline with two fingers.'], ['split', 'Cut a clip', 'Put the needle on the spot, tap Edit, then Split.'], ['adjust', 'Change how long something is', 'Tap it, then drag its white ends.'], ['dup', 'Move a clip', 'Hold it until it lifts, then drag it.'], ['fx', 'Add an effect', 'Put the needle where it starts, tap Effects and pick one. It gets its own block under the video.'], ['text', 'Place a title or a clip', 'Tap it, then drag it on the picture. Two fingers change its size and turn it.'], ['trans', 'Add a transition', 'Tap the small button between two clips.'], ['beats', 'Cut to the music', 'Add a song, open Beats and tap Find beats. Then select a clip and tap Cut selected clip.'], ['compare', 'Compare with the original', 'Hold the split-picture button next to Undo.'], ['speed', 'Playback stutters', 'Heavy effects take work, so GLITCH draws a smaller preview. The exported video is always full size.']];
+function helpDialog() { const d = dialog('Help', el('div', { class: 'steps2' }, TOUCH.map(([ic, a, b]) => el('div', {}, icon(ic), el('b', {}, a), el('p', {}, b))))); d.classList.add('bigDlg'); }
