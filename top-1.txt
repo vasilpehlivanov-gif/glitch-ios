@@ -1,0 +1,24 @@
+Processes: 868 total, 123 running, 7 stuck, 738 sleeping, 2852 threads 
+2026/12/28 05:42:04
+Load Avg: 223.92, 315.90, 287.31 
+CPU usage: 38.10% user, 61.89% sys, 0.0% idle 
+SharedLibs: 593M resident, 135M data, 69M linkedit.
+MemRegions: 80716 total, 2683M resident, 1007M private, 1580M shared.
+PhysMem: 14G used (3156M wired, 311M compressor), 175M unused.
+VM: 28T vsize, 32G framework vsize, 0(0) swapins, 0(0) swapouts.
+Networks: packets: 1025068/1413M in, 71832/16M out.
+Disks: 632499/17G read, 142509/7163M written.
+
+PID    COMMAND          %CPU
+21317  top              0.0 
+21307  managedappdistri 0.0 
+21306  mdworker_shared  0.0 
+21305  mdworker_shared  0.0 
+21304  mdworker_shared  0.0 
+21300  xpcproxy_sim     0.0 
+21292  mdworker_shared  0.0 
+21284  mdworker_shared  0.0 
+21280  mdworker_shared  0.0 
+20249  MTLCompilerServi 0.0 
+20235  mdmclient        0.0 
+19578  betaenrollmentd  0.0 

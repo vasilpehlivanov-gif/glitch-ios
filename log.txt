@@ -1,0 +1,21 @@
+log seek 1.00 did not answer, try 2, ready 4 net 1 at 1.00 seeking paused
+log seek 1.00 did not answer, try 3, ready 4 net 1 at 1.00 seeking paused
+log import took 34497 ms 
+log clips 0+120 120+90 210+120
+log from the start, sound running
+log   page frames 1171, longest wait 10999 ms, hidden false
+log   sound running 57.54 own clock false
+log   4:0.10:161 16:0.02:154 25:0.08:141 35:0.06:129 45:0.05:111 55:0.05:102 64:0.07:92 74:0.06:83 84:0.07:73 94:0.06:72 104:0.04:73 113:0.09:74 124:-0.13:145 138:-0.13s:145 147:0.03:143 154:-0.42:143 168:0.17s:143 179:-0.20s:143 192:-0.63s:143 201:-0.93s:143 210:0.00:163 221:0.10s:163 232:-0.27s:163 243:-0.63:156 250:-0.85:156 266:0.23s:155 275:-0.07s:155
+log from the middle
+log seek 2.17 did not answer, try 2, ready 4 net 1 at 2.17 seeking paused
+log seek 2.17 did not answer, try 3, ready 4 net 1 at 2.17 seeking paused
+log   page frames 268, longest wait 384 ms, hidden false
+log   sound running 64.75 own clock false
+log   67:-0.21sp:73 76:-0.51sp:73 86:-0.85sp:73 95:-1.15sp:73 105:-1.48sp:73 116:-1.85sp:73 126:-0.20sp:143 135:-0.50sp:143 145:-0.83sp:143 156:-1.20sp:143 167:-1.57sp:143 176:-1.87sp:143 186:-2.20sp:143 196:-2.53sp:143 206:-2.87sp:143 216:-0.20pr0:155 226:-0.53pr0:155
+log with an effect, q 0.34
+log   page frames 107, longest wait 1912 ms, hidden false
+log   sound running 73.14 own clock false
+log   4:-0.06:162 20:-0.13s:162 29:-0.43s:162 38:0.21:154 50:-1.07:152 61:-0.56:152 75:0.21s:146 86:-0.16s:146 97:-0.52s:146 106:-0.82s:146 119:-1.26s:146 126:-0.18:145 140:-0.42:144 151:-0.32:142
+log q 0.34
+log export {"seconds":11,"blob":{"size":764437},"path":"t/9213D5 a.mp4","name":"a.mp4","film":true} 59168
+log END
