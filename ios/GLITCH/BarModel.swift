@@ -32,6 +32,14 @@ struct BarState: Decodable, Equatable {
 final class BarModel: ObservableObject {
     @Published var state = BarState()
     @Published var insets = EdgeInsets() { didSet { if insets != oldValue { sendInsets() } } }
+    /// Real glass needs iOS 26. Older iPhones get bars drawn by the page.
+    static let glass: Bool = {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["GLITCH_PLAIN"] != nil { return false }
+        #endif
+        if #available(iOS 26.0, *) { return true }
+        return false
+    }()
     var run: (String) -> Void = { _ in }
 
     var scheme: ColorScheme? { state.theme == "dark" ? .dark : state.theme == "light" ? .light : nil }
@@ -40,7 +48,7 @@ final class BarModel: ObservableObject {
     /// Space the page keeps free for the bars. Before iOS 26 the page draws the bars itself.
     var insetInfo: [String: Any] {
         var info: [String: Any] = ["top": insets.top, "bottom": insets.bottom, "bar": 54, "dock": 78]
-        if #available(iOS 26.0, *) { info["glass"] = true } else { info["glass"] = false }
+        info["glass"] = Self.glass
         return info
     }
 

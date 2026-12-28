@@ -23,9 +23,13 @@ limit 60 xcrun simctl ui "$ID" appearance dark
 limit 60 xcrun simctl status_bar "$ID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
 DATA=$(limit 60 xcrun simctl get_app_container "$ID" app.glitch.editor data)/Documents
 mkdir -p "$DATA/Media" && cp ios/test/*.mp4 ios/test/*.wav "$DATA/Media/" && cp "ios/test/${TEST:-test.js}" "$DATA/test.js"
+[ -n "${PLAIN:-}" ] && export SIMCTL_CHILD_GLITCH_PLAIN=1
 limit 120 xcrun simctl launch "$ID" app.glitch.editor </dev/null
 echo "$DATA" > out/data.txt; step launched; END=$(($(date +%s) + ${MINUTES:-14} * 60))
+LAST=$(date +%s); SIZE=0; N_=0
 while [ "$(date +%s)" -lt $END ]; do
+  NOW=$(stat -f%z "$DATA/log.txt" 2>/dev/null || echo 0); if [ "$NOW" != "$SIZE" ]; then SIZE=$NOW; LAST=$(date +%s); fi
+  if [ $(($(date +%s) - LAST)) -gt 25 ] && [ $N_ -lt 4 ]; then N_=$((N_+1)); LAST=$(date +%s); step "quiet for 25 s, looking"; limit 40 sample GLITCH 2 -file out/sample-$N_.txt >/dev/null 2>&1; limit 10 top -l 1 -n 12 -o cpu -stats pid,command,cpu > out/top-$N_.txt 2>&1; fi
   if [ -f "$DATA/shot-want" ]; then
     N=$(cat "$DATA/shot-want"); rm -f "$DATA/shot-want"
     limit 25 xcrun simctl io "$ID" screenshot "out/shots/$N.png" >/dev/null 2>&1; touch "$DATA/shot-done"

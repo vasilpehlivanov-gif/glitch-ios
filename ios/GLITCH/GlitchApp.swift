@@ -22,7 +22,7 @@ struct RootView: View {
             ZStack {
                 Color.black.ignoresSafeArea()
                 EditorView(bars: bars).ignoresSafeArea()
-                if #available(iOS 26.0, *) {
+                if #available(iOS 26.0, *), BarModel.glass {
                     GlassBars(model: bars)
                 }
             }
