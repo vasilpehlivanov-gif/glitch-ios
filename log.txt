@@ -1,0 +1,32 @@
+log engine Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148
+log secure true origin glitch://localhost
+log canvas filter false webgl2 true VideoEncoder function AudioEncoder function
+log support {"video":"avc1.640034","audio":"mp4a.40.2"}
+log ok video server 
+log ok files readable 894798 132338 264678
+log slow calls import: compile shader 5x max 878, link shader 16x max 4892, effect compile 13x max 1377, effect render 19x max 2002, drawImage 23x max 3592, getImageData 3x max 550, texImage2D 3x max 304
+log ok clips 2
+log ok picture 163/46
+log encoder answers false
+log plain video 4:0.00 4:0.07 4:0.37 4:0.67 4:0.97 4:1.27 4:1.57 4:1.87 4:2.17 4:2.48
+log frame:contrast:ready 42:46:4,-0.06 50:55:4,-0.31 62:55:4s,-0.10 70:55:4s,-0.37 78:55:4s,-0.63 83:55:4s,-0.80 85:55:4s,-0.87 100:55:4s,-1.37 107:55:4s,-1.60 114:55:4s,-1.83 120:7:4,0.00 124:7:4,-0.13 139:7:4s,-0.07 147:7:4s,-0.33 155:7:4s,-0.60 161:5:4,0.10 167:4:4,-0.10 174:4:4,-1.15 182:4:4,-1.26 209:2:4,0.00 209:2:4,0.00 209:2:4,0.00 209:2:4,0.00 209:2:4,0.00
+log ok plays 209 q 0.5
+log slow calls playing: getImageData 1x max 3646
+log ok effect 
+log ok song 
+log export 10% after 13 s
+log export 20% after 29 s
+log export 30% after 43 s
+log export 40% after 71 s
+log export 50% after 110 s
+log export 60% after 152 s
+log export 70% after 167 s
+log export 80% after 184 s
+log export 90% after 195 s
+log slow calls export: texImage2D 10x max 932, effect render 11x max 1094, drawImage 15x max 838, getImageData 98x max 1714, link shader 1x max 1073, effect compile 1x max 1091, toDataURL 3x max 1363, frame 5x max 936
+log NO export {"ms":324124}
+log ok export through the app {"seconds":9.958333333333334,"blob":{"size":521586},"path":"t/C71D9D a.mp4","name":"a.mp4","film":true} 68453 ms
+log ok exported file opens 1280x720 9.966666666666667
+log EXPORT t/8F6E9C a.mp4
+log ok all effects draw 116 checked, 778 ms each 
+log END

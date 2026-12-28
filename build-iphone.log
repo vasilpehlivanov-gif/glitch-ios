@@ -1,0 +1,412 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project ios/GLITCH.xcodeproj -scheme GLITCH -configuration Release -sdk iphoneos -destination generic/platform=iOS -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = 
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+    SDKROOT = iphoneos26.5
+
+2026-12-28 05:49:45.505 xcodebuild[1402:8909] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+note: Using codesigning identity override: 
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'GLITCH' in project 'GLITCH' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/Assets.xcassets /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/AppIcon.icon
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 3737fba651fe6001e3b5e9e508c66e56
+Build description path: /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/XCBuildData/3737fba651fe6001e3b5e9e508c66e56.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk /Users/runner/work/glitch-ios/glitch-ios/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -o /Users/runner/work/glitch-ios/glitch-ios/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH.xcodeproj
+    builtin-create-build-directory /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH.xcodeproj
+    builtin-create-build-directory /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products
+
+CreateBuildDirectory /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH.xcodeproj
+    builtin-create-build-directory /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos
+
+CreateBuildDirectory /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH.xcodeproj
+    builtin-create-build-directory /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+WriteAuxiliaryFile /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH-e23ec95f6fa1e12762813a32809068dc-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH.xcodeproj
+    write-file /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH-e23ec95f6fa1e12762813a32809068dc-VFS-iphoneos/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH.xcodeproj
+    builtin-create-build-directory /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH.xcodeproj
+    builtin-create-build-directory /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH_const_extract_protocols.json (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    write-file /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.SwiftFileList (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    write-file /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.SwiftConstValuesFileList (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    write-file /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.LinkFileList (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    write-file /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH-OutputFileMap.json (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    write-file /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH.hmap (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    write-file /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH.hmap
+
+WriteAuxiliaryFile /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH.DependencyStaticMetadataFileList (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    write-file /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH.DependencyMetadataFileList (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    write-file /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH-project-headers.hmap (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    write-file /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH-own-target-headers.hmap (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    write-file /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH-generated-files.hmap (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    write-file /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH-all-target-headers.hmap (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    write-file /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH-all-non-framework-target-headers.hmap (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    write-file /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH-all-non-framework-target-headers.hmap
+
+MkDir /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    /bin/mkdir -p /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app
+
+MkDir /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/assetcatalog_output/thinned (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    /bin/mkdir -p /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/assetcatalog_output/thinned
+
+MkDir /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/assetcatalog_output/unthinned (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    /bin/mkdir -p /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/assetcatalog_output/unthinned
+
+CpResource /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app/www /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/www (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/www /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app
+
+GenerateAssetSymbols /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/Assets.xcassets /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/AppIcon.icon (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/Assets.xcassets /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/AppIcon.icon --compile /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphoneos --bundle-identifier app.glitch.editor --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/Assets.xcassets /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/AppIcon.icon (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/Assets.xcassets /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/AppIcon.icon --compile /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphoneos
+2026-12-28 05:51:23.733 AssetCatalogSimulatorAgent[2806:16771] The filter 'CIPortraitEffectSpillCorrection' is not implemented in the bundle at /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/CoreImage/PortraitFilters.cifilter.
+/* com.apple.actool.compilation-results */
+/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver GLITCH normal arm64 com.apple.xcode.tools.swift.compiler (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name GLITCH -O -whole-module-optimization @/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos -F /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /Users/runner/work/glitch-ios/glitch-ios/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH-generated-files.hmap -Xcc -I/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH-own-target-headers.hmap -Xcc -I/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH-project-headers.hmap -Xcc -I/Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH-Swift.h -working-directory /Users/runner/work/glitch-ios/glitch-ios/ios -no-emit-module-separately-wmo
+
+SwiftDriver\ Compilation GLITCH normal arm64 com.apple.xcode.tools.swift.compiler (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name GLITCH -O -whole-module-optimization @/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos -F /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /Users/runner/work/glitch-ios/glitch-ios/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH-generated-files.hmap -Xcc -I/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH-own-target-headers.hmap -Xcc -I/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH-project-headers.hmap -Xcc -I/Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH-Swift.h -working-directory /Users/runner/work/glitch-ios/glitch-ios/ios -no-emit-module-separately-wmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_AvailabilityInternal-1PY02CYTY05UYFZPRM0DWEOK4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/ptrauth-2TNOVXLGL60GS4PMT54VQIUYA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_Builtin_stdbool-K4H6FO14Y86PAKC28BIEPRO3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/DeveloperToolsSupport-C12Z2IV4HHNCXECBVF1117FA3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_Builtin_stdarg-7VD43BR5PTR70GAJF3HM323W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_SwiftConcurrencyShims-DGE4G6OYZA4G2UZ4TR1KIWD7E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_Builtin_stddef-3LLVHGGAPKJEB6YHBYQEMX4IK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/ptrcheck-EWYQO2XKE8VVRDUDCI6R15H0N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/SwiftShims-BL6797Q2Y2ZHL5VQ2734IUWCZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_Builtin_float-ECTD4KZF4RLV443FC20BV3EKT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_DarwinFoundation1-C6LGU1M1WNK6BZ26CZYLL28MX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_Builtin_limits-EUUOU9MM3UYIYISATEY83SOG8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_DarwinFoundation2-BOC5QEWNPH9L3WNMAJ6OZWQI3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/ExtensionFoundation-PCYG21K6XL6TZGNOFVEOO5A2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_Builtin_tgmath-7AC52BPUKZ1YO87BK62JIIAI3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/sys_types-DSD4VS96TW6RCC8F01PW2579O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_Builtin_stdint-2LFA6EZY0O2Q4SNPMTHQV2G9T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_Builtin_stdatomic-VBLNGM4L7WEZ55QRXU06PXW8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_Builtin_intrinsics-6IDSXQZIN0H17BSB3MKR0ZURC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_DarwinFoundation3-EFTGKWCR6K3Z9ILKGUTPNGC5K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_Builtin_inttypes-4SBCI73GF0QV0K6297EAVIHE4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Darwin-BCAW6ZBAURUR6AFLM416EXZR5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/simd-C0S1GYC1Y46DIJBL9WIGEIRJK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/MachO-9WSDKTT9D3VG1SQ8ZM22QHWCT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/ObjectiveC-3ZZOSBAVXLOUCJDHZTRJNF1ZU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/os_object-8ESVEY75I4OZBG43EEUS7EV2J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/os_workgroup-C91GWVM4ZA0S5842O0GG0U6YK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Dispatch-AWHR8UKFEIFI73TEDLFHC23YS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/XPC-EQEPAJ41YKH4KGBS0W0FGDRPA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreFoundation-4ZGUYDDVAALMK794C9GTW5RGY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/dnssd-3RBVC7NUHQCFT6AV19N59INT7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Spatial-53BMLV52SVA0CRWL0ZZB4F8V8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/os-BB0AJF6W8AOG2B31YTAX2ZK9Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CFNetwork-9PBMMKD3ZDL7RTWR8HOAGTVHW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreGraphics-4ODH04CB74NY85757E2I6MGM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreAudioTypes-BWOB70G10D8MA5VROIC1NSL0G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Security-60RY9BWDXFC7SAECHHTSB13DR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/ImageIO-6O1BGEJJ3T9KNUJNWPETZFXX3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreAudio-DKW9L9PWO9PMIM31W0MYDR6N7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreText-803BT527SUEWV0AKONK1DFW86.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Foundation-XRC1A0YUSQZ4PZ0Z6QAHZDA4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreMIDI-264PW9C5WEWWVY70HOMTYMJTG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/OSLog-EW6VGPSXJF7GZ3XNNUHW7ED0G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_LocationEssentials-AD08ZR6OD14GJF82IEX8UJ61K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/UserNotifications-5VKBNB40Y5BGHRPV1LXLUG4AG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Accessibility-YWBHEUOLBSAYFUBKZKM2Z60H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/DataDetection-4BPXYMQXTZ9JIPEVGHZIDVSV0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/AudioToolbox-AIC1A5HXUNC7Q5177U3P4GHAT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreLocation-56XY2RLF4CCFL2LQNP4EAS82Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/UIUtilities-8ICTUQWVVF0BCQFK63JBAQOH9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreData-BDLMQ3BMC9E3CNN4334SHZNZL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Network-93BKTUBRSA18X2IUBMAOKWPCX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreTransferable-AZOK0LUO40MEGGM1K7Z7H8QOJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Symbols-B7DNU6DVC2FS9JCAW01CM03DZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/IOSurface-DVQ3TSM7XMCHEJ5C8RBA4KH7K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/AVRouting-BA5BJDHJ0M6GI6EYW34JQ8U6I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/UniformTypeIdentifiers-CKR66N9AVXSLR452UOYU0MY4P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/FileProvider-489IG36YBCN95MC92HBJ7HWAL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/OpenGLES-9V25YE50A79P2KL4NX2RZT5MW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Metal-BWXLKGX82DF9BAMN8M7NWO4IR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreVideo-792Z1K32NLQL4JIMJ9SB3B80Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/QuartzCore-757OUJMF340W6FXKYRATA92OP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreMedia-AT1YW8PIC9H7GQQCJ7MUJ1WTN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreImage-9DJIO2U9JQMJPBVBFXM0PTG46.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Accelerate-CZGXMFCP63O4GL49H512O22JM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/SwiftUICore-13MFHLFUMVKF4SDJVR43B835D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/AVFAudio-DCZCITNTNXNMFCHDSJB5GQ5XP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/MediaToolbox-941VHYUDSRDK9FES70RN1ZIQG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/UIKit-2G5W64MB5LUSH3UP345UNHXVX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/AVFoundation-E2E2AI8RATS916F3L4HOI5QNS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Photos-11V1V5NLQKCWZ63DD9ZS9O80X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/PhotosUI-7S3FY3MG5UKXJ2A7TPW6R101W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/WebKit-31VD2UTS0P1H0HUES67K1VISQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/SwiftUI-9QDUZ0OME9176XA89F5DX0NN8.pcm
+
+SwiftCompile normal arm64 Compiling\ BarModel.swift,\ Bridge.swift,\ EditorView.swift,\ FileServer.swift,\ Film.swift,\ GlassBars.swift,\ GlitchApp.swift,\ MediaServer.swift,\ SelfTest.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/BarModel.swift /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/Bridge.swift /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/EditorView.swift /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/FileServer.swift /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/Film.swift /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/GlassBars.swift /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/GlitchApp.swift /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/MediaServer.swift /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/SelfTest.swift /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/DerivedSources/GeneratedAssetSymbols.swift /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Concurrency.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Spatial.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Combine.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Swift.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AVFAudio.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Accessibility.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DataDetection.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Distributed.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation2.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/LightweightCodeRequirements.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/os.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AVFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation1.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/simd.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/XPC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreVideo.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Photos.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreTransferable.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreMedia.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Accelerate.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreData.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation3.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Observation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Builtin_float.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/WebKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreLocation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ExtensionFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Dispatch.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DeveloperToolsSupport.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Darwin.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UniformTypeIdentifiers.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUICore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/PhotosUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_WebKit_SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ObjectiveC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/FileProvider.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AudioToolbox.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Foundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/System.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_StringProcessing.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/OSLog.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/QuartzCore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreText.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreMIDI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreGraphics.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UIKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Network.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Symbols.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Synchronization.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_PhotosUI_SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreImage.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreAudio.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Metal.swiftmodule/arm64e-apple-ios.swiftmodule /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_Builtin_stdint-2LFA6EZY0O2Q4SNPMTHQV2G9T.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/sys_types-DSD4VS96TW6RCC8F01PW2579O.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_Builtin_limits-EUUOU9MM3UYIYISATEY83SOG8.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/MediaToolbox-941VHYUDSRDK9FES70RN1ZIQG.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_LocationEssentials-AD08ZR6OD14GJF82IEX8UJ61K.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreMIDI-264PW9C5WEWWVY70HOMTYMJTG.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/AVFoundation-E2E2AI8RATS916F3L4HOI5QNS.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/IOSurface-DVQ3TSM7XMCHEJ5C8RBA4KH7K.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/SwiftShims-BL6797Q2Y2ZHL5VQ2734IUWCZ.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreText-803BT527SUEWV0AKONK1DFW86.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreMedia-AT1YW8PIC9H7GQQCJ7MUJ1WTN.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_DarwinFoundation1-C6LGU1M1WNK6BZ26CZYLL28MX.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreImage-9DJIO2U9JQMJPBVBFXM0PTG46.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Accessibility-YWBHEUOLBSAYFUBKZKM2Z60H.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreLocation-56XY2RLF4CCFL2LQNP4EAS82Y.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Dispatch-AWHR8UKFEIFI73TEDLFHC23YS.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreVideo-792Z1K32NLQL4JIMJ9SB3B80Y.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/ptrauth-2TNOVXLGL60GS4PMT54VQIUYA.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/XPC-EQEPAJ41YKH4KGBS0W0FGDRPA.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreFoundation-4ZGUYDDVAALMK794C9GTW5RGY.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Foundation-XRC1A0YUSQZ4PZ0Z6QAHZDA4.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/dnssd-3RBVC7NUHQCFT6AV19N59INT7.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Spatial-53BMLV52SVA0CRWL0ZZB4F8V8.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Darwin-BCAW6ZBAURUR6AFLM416EXZR5.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreTransferable-AZOK0LUO40MEGGM1K7Z7H8QOJ.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/UIUtilities-8ICTUQWVVF0BCQFK63JBAQOH9.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/AVFAudio-DCZCITNTNXNMFCHDSJB5GQ5XP.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/ObjectiveC-3ZZOSBAVXLOUCJDHZTRJNF1ZU.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/WebKit-31VD2UTS0P1H0HUES67K1VISQ.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CFNetwork-9PBMMKD3ZDL7RTWR8HOAGTVHW.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/DataDetection-4BPXYMQXTZ9JIPEVGHZIDVSV0.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/DeveloperToolsSupport-C12Z2IV4HHNCXECBVF1117FA3.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/simd-C0S1GYC1Y46DIJBL9WIGEIRJK.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/PhotosUI-7S3FY3MG5UKXJ2A7TPW6R101W.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/FileProvider-489IG36YBCN95MC92HBJ7HWAL.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/SwiftUICore-13MFHLFUMVKF4SDJVR43B835D.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_Builtin_stdatomic-VBLNGM4L7WEZ55QRXU06PXW8.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_AvailabilityInternal-1PY02CYTY05UYFZPRM0DWEOK4.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/ptrcheck-EWYQO2XKE8VVRDUDCI6R15H0N.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/QuartzCore-757OUJMF340W6FXKYRATA92OP.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_DarwinFoundation2-BOC5QEWNPH9L3WNMAJ6OZWQI3.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/OSLog-EW6VGPSXJF7GZ3XNNUHW7ED0G.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Accelerate-CZGXMFCP63O4GL49H512O22JM.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_Builtin_stddef-3LLVHGGAPKJEB6YHBYQEMX4IK.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/ImageIO-6O1BGEJJ3T9KNUJNWPETZFXX3.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Metal-BWXLKGX82DF9BAMN8M7NWO4IR.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreAudioTypes-BWOB70G10D8MA5VROIC1NSL0G.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_Builtin_float-ECTD4KZF4RLV443FC20BV3EKT.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/UniformTypeIdentifiers-CKR66N9AVXSLR452UOYU0MY4P.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_Builtin_intrinsics-6IDSXQZIN0H17BSB3MKR0ZURC.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/os_object-8ESVEY75I4OZBG43EEUS7EV2J.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreData-BDLMQ3BMC9E3CNN4334SHZNZL.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/SwiftUI-9QDUZ0OME9176XA89F5DX0NN8.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_SwiftConcurrencyShims-DGE4G6OYZA4G2UZ4TR1KIWD7E.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Symbols-B7DNU6DVC2FS9JCAW01CM03DZ.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreGraphics-4ODH04CB74NY85757E2I6MGM.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/os_workgroup-C91GWVM4ZA0S5842O0GG0U6YK.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/AVRouting-BA5BJDHJ0M6GI6EYW34JQ8U6I.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_Builtin_inttypes-4SBCI73GF0QV0K6297EAVIHE4.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_Builtin_stdbool-K4H6FO14Y86PAKC28BIEPRO3.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Security-60RY9BWDXFC7SAECHHTSB13DR.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Network-93BKTUBRSA18X2IUBMAOKWPCX.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/AudioToolbox-AIC1A5HXUNC7Q5177U3P4GHAT.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/CoreAudio-DKW9L9PWO9PMIM31W0MYDR6N7.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Photos-11V1V5NLQKCWZ63DD9ZS9O80X.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_DarwinFoundation3-EFTGKWCR6K3Z9ILKGUTPNGC5K.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/os-BB0AJF6W8AOG2B31YTAX2ZK9Z.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_Builtin_tgmath-7AC52BPUKZ1YO87BK62JIIAI3.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/_Builtin_stdarg-7VD43BR5PTR70GAJF3HM323W.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/ExtensionFoundation-PCYG21K6XL6TZGNOFVEOO5A2.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/MachO-9WSDKTT9D3VG1SQ8ZM22QHWCT.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/UserNotifications-5VKBNB40Y5BGHRPV1LXLUG4AG.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/UIKit-2G5W64MB5LUSH3UP345UNHXVX.pcm /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/OpenGLES-9V25YE50A79P2KL4NX2RZT5MW.pcm /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH-dependencies-1.json (in target 'GLITCH' from project 'GLITCH')
+CompileSwift normal arm64 (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    
+/Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/MediaServer.swift:32:34: warning: reference to captured var 'told' in concurrently-executing code; this is an error in the Swift 6 language mode
+                case .ready: if !told { told = true; done.resume(returning: true) }
+                                 ^
+/Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/MediaServer.swift:32:41: warning: mutation of captured var 'told' in concurrently-executing code; this is an error in the Swift 6 language mode
+                case .ready: if !told { told = true; done.resume(returning: true) }
+                                        ^
+/Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/MediaServer.swift:33:47: warning: reference to captured var 'told' in concurrently-executing code; this is an error in the Swift 6 language mode
+                case .failed, .cancelled: if !told { told = true; done.resume(returning: false) }
+                                              ^
+/Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/MediaServer.swift:33:54: warning: mutation of captured var 'told' in concurrently-executing code; this is an error in the Swift 6 language mode
+                case .failed, .cancelled: if !told { told = true; done.resume(returning: false) }
+                                                     ^
+
+LinkAssetCatalog /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/Assets.xcassets /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH/AppIcon.icon (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    builtin-linkAssetCatalog --thinned /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app --plist-output /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app/AppIcon76x76@2x~ipad.png (in target 'GLITCH' from project 'GLITCH')
+note: Emplaced /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app/AppIcon60x60@2x.png (in target 'GLITCH' from project 'GLITCH')
+note: Emplaced /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app/Assets.car (in target 'GLITCH' from project 'GLITCH')
+
+ProcessInfoPlistFile /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app/Info.plist /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH-Info.plist (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    builtin-infoPlistUtility /Users/runner/work/glitch-ios/glitch-ios/ios/GLITCH-Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/assetcatalog_generated_info.plist -requiredArchitecture arm64 -o /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app/Info.plist
+
+SwiftDriverJobDiscovery normal arm64 Compiling BarModel.swift, Bridge.swift, EditorView.swift, FileServer.swift, Film.swift, GlassBars.swift, GlitchApp.swift, MediaServer.swift, SelfTest.swift, GeneratedAssetSymbols.swift (in target 'GLITCH' from project 'GLITCH')
+
+SwiftDriver\ Compilation\ Requirements GLITCH normal arm64 com.apple.xcode.tools.swift.compiler (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name GLITCH -O -whole-module-optimization @/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos -F /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /Users/runner/work/glitch-ios/glitch-ios/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/glitch-ios/glitch-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH-generated-files.hmap -Xcc -I/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH-own-target-headers.hmap -Xcc -I/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH-project-headers.hmap -Xcc -I/Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH-Swift.h -working-directory /Users/runner/work/glitch-ios/glitch-ios/ios -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/DerivedSources/GLITCH-Swift.h /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH-Swift.h (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH-Swift.h -o /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/DerivedSources/GLITCH-Swift.h
+
+Copy /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.swiftmodule (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.swiftmodule /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.abi.json (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.abi.json /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.swiftdoc (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.swiftdoc /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.swiftsourceinfo (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.swiftsourceinfo /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+Ld /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app/GLITCH normal (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -Os -L/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos -F/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos -filelist /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.swiftmodule @/Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH-linker-args.resp -o /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app/GLITCH
+
+ExtractAppIntentsMetadata (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/5f4a441a6d0a11f2e9b28c67384263afe92320f7/Metal.xctoolchain --module-name GLITCH --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier app.glitch.editor --output /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app --target-triple arm64-apple-ios17.0 --binary-file /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app/GLITCH --dependency-file /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH_dependency_info.dat --stringsdata-file /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.SwiftFileList --metadata-file-list /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/Objects-normal/arm64/GLITCH.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-28 05:52:11.687 appintentsmetadataprocessor[4510:18429] Starting appintentsmetadataprocessor export
+2026-12-28 05:52:11.727 appintentsmetadataprocessor[4510:18429] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app/GLITCH --scan-folder /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app/Frameworks --scan-folder /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app/PlugIns --scan-folder /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app/SystemExtensions --scan-folder /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app/Extensions --platform iphoneos --toolchain /Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/5f4a441a6d0a11f2e9b28c67384263afe92320f7/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+GenerateDSYMFile /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app.dSYM /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app/GLITCH (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app/GLITCH -o /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app.dSYM
+
+AppIntentsSSUTraining (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app/Info.plist --temp-dir-path /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/ssu --bundle-id app.glitch.editor --product-path /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app --extracted-metadata-path /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app/Metadata.appintents --metadata-file-list /Users/runner/work/glitch-ios/glitch-ios/build/Build/Intermediates.noindex/GLITCH.build/Release-iphoneos/GLITCH.build/GLITCH.DependencyMetadataFileList --source-file /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app/Info.plist --archive-ssu-assets
+2026-12-28 05:52:11.990 appintentsnltrainingprocessor[4512:18433] Parsing options for appintentsnltrainingprocessor
+2026-12-28 05:52:11.992 appintentsnltrainingprocessor[4512:18433] Starting AppIntents SSU YAML Generation
+2026-12-28 05:52:12.006 appintentsnltrainingprocessor[4512:18433] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app
+
+Validate /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    builtin-validationUtility /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app -validate-for-store -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app (in target 'GLITCH' from project 'GLITCH')
+    cd /Users/runner/work/glitch-ios/glitch-ios/ios
+    /usr/bin/touch -c /Users/runner/work/glitch-ios/glitch-ios/build/Build/Products/Release-iphoneos/GLITCH.app
+
+** BUILD SUCCEEDED **
+

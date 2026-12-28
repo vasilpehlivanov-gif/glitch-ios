@@ -1,0 +1,1 @@
+ios/test/simulator.sh: line 6: 25341 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV' "$@"
