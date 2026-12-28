@@ -83,10 +83,10 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && FX
 /* Moving inside a video. If iOS forgets to answer, ask again, then open the video again. */
 Render.seek = async function (v, t) {
   const once = (at, ms) => new Promise((res, rej) => {
-    const end = e => { clearTimeout(to); v.removeEventListener('seeked', ok); v.removeEventListener('loadeddata', again); v.removeEventListener('error', bad); e ? rej(e) : res(); }, to = setTimeout(() => end(new Error('slow')), ms), ok = () => { if (v.readyState >= 2) end(); }, bad = () => v.error && end(new Error('This video could not be decoded.')), again = () => { if (v.readyState >= 2 && !v.seeking && Math.abs(v.currentTime - at) < .004) end(); else v.currentTime = at; };
-    v.addEventListener('seeked', ok); v.addEventListener('error', bad); if (v.readyState < 1) v.addEventListener('loadeddata', again); else v.currentTime = at;
+    const end = e => { clearTimeout(to); v.removeEventListener('seeked', ok); v.removeEventListener('loadedmetadata', again); v.removeEventListener('error', bad); e ? rej(e) : res(); }, to = setTimeout(() => end(new Error('slow')), ms), ok = () => { if (v.readyState >= 2) end(); }, bad = () => v.error && end(new Error('This video could not be decoded.')), again = () => { v.currentTime = at; };
+    v.addEventListener('seeked', ok); v.addEventListener('error', bad); if (v.readyState < 1) v.addEventListener('loadedmetadata', again); else v.currentTime = at;
   });
-  if (v.sync) v.sync.wait = false; t = clamp(t, 0, Math.max(0, (v.duration || t) - .001)); if (v.readyState >= 2 && !v.seeking && Math.abs(v.currentTime - t) < .004) return; let last;
+  if (v.sync) v.sync.wait = false; if (!v.paused) v.pause(); if (v.seeking) await new Promise(r => { const f = () => { clearTimeout(to); v.removeEventListener('seeked', f); r(); }, to = setTimeout(f, 1500); v.addEventListener('seeked', f); }); t = clamp(t, 0, Math.max(0, (v.duration || t) - .001)); if (v.readyState >= 2 && !v.seeking && Math.abs(v.currentTime - t) < .004) return; let last;
   for (const [i, ms] of [2500, 3000, 5000, 9000].entries()) try { if (i > 1) { const src = v.src; v.pause(); v.src = src; } return await once(i % 2 ? Math.max(0, t - .002) : t, ms); } catch (e) { last = e; if (e.message !== 'slow') throw e; Native.call('log', { text: `seek ${t.toFixed(2)} did not answer, try ${i + 2}, ready ${v.readyState} net ${v.networkState} at ${v.currentTime.toFixed(2)} ${v.seeking ? 'seeking' : ''} ${v.paused ? 'paused' : 'playing'}` }).catch(() => {}); }
   throw new Error('A video frame took too long to load. The file may be damaged or use an unsupported codec.');
 };

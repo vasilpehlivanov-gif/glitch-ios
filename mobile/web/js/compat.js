@@ -70,9 +70,12 @@ if (window.NO_CANVAS_FILTER) {
   Document.prototype.createElement = function (tag, o) {
     const n = make.call(this, tag, o);
     if (tag === 'video') {
-      n.playsInline = true; n.muted = true; n.crossOrigin = 'anonymous'; n.setAttribute('playsinline', ''); n.setAttribute('muted', ''); const play = n.play; let asked = false; n.play = function () { asked = true; return play.call(n); };
-      /* only if no picture came by itself, and never when somebody has started the video meanwhile */
-      n.addEventListener('loadedmetadata', () => setTimeout(() => { if (n.readyState < 2 && n.paused && !asked && !n.seeking && n.src) play.call(n).then(() => { if (!asked) n.pause(); }, () => {}); }, 2500), { once: true });
+      n.playsInline = true; n.muted = true; n.crossOrigin = 'anonymous'; n.setAttribute('playsinline', ''); n.setAttribute('muted', ''); const play = n.play, pause = n.pause; let want = '', timer = 0;
+      /* WebKit forgets a jump when the video is started or stopped before the jump has ended. So both wait for it. */
+      const apply = () => { clearTimeout(timer); timer = 0; const w = want; want = ''; if (w === 'play') play.call(n).catch(() => {}); else if (w) pause.call(n); }, later = w => { want = w; if (!timer) timer = setTimeout(apply, 1500); };
+      n.play = function () { if (n.seeking) { later('play'); return Promise.resolve(); } want = ''; return play.call(n); }; n.pause = function () { if (n.seeking) { if (want || !n.paused) later('pause'); return; } want = ''; pause.call(n); }; n.addEventListener('seeked', () => { if (want) apply(); });
+      /* iOS stops after reading the length. A tiny jump makes it read the first picture. */
+      n.addEventListener('loadedmetadata', () => { if (n.readyState < 2 && !n.seeking && n.paused) n.currentTime = .001; });
     }
     return n;
   };

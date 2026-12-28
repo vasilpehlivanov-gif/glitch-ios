@@ -92,10 +92,10 @@ function syncVideos() {
   const active = new Set(), now = performance.now(), fps = S.p.fps;
   for (const { clip: c } of Render.visible(S.p, S.f)) {
     if (c.kind !== 'media') continue; const a = Core.asset(S.p, c.assetId); if (!a || a.type !== 'video' || !Media.get(c.assetId)) continue;
-    const v = Render.video(c), t = Render.sourceTime(S.p, c, S.f), y = v.sync || (v.sync = { at: -1e9, lag: .1, wait: false }); active.add(v); if (v.readyState < 1) continue;
-    if (y.wait && !v.seeking) { y.wait = false; y.lag = clamp((y.lag + (now - y.at) / 1000) / 2, .03, 1.2); }
+    const v = Render.video(c), t = Render.sourceTime(S.p, c, S.f), y = v.sync || (v.sync = { at: -1e9, lag: .1, wait: false }); active.add(v); if (v.readyState < 1 || v.seeking) continue;
+    if (y.wait) { y.wait = false; y.lag = clamp((y.lag + (now - y.at) / 1000) / 2, .03, 1.2); }
     if (c.freeze || t >= a.duration - .05) { if (!v.paused) v.pause(); if (Math.abs(v.currentTime - t) > .05 && !v.seeking) v.currentTime = Math.min(t, a.duration - .05); continue; }
-    const off = t - v.currentTime, jump = v.paused ? .06 : Math.max(.35, y.lag * 1.2); if (Math.abs(off) > jump && !v.seeking && now - y.at > (v.paused ? 0 : Math.max(1000, y.lag * 3500))) { keepPicture(v); v.currentTime = Math.min(t + (v.paused ? .02 : y.lag * c.speed), a.duration - .05); y.at = now; y.wait = true; }
+    const off = t - v.currentTime, jump = v.paused ? .06 : Math.max(.35, y.lag * 1.2); if (Math.abs(off) > jump && !v.seeking && now - y.at > (v.paused ? 0 : Math.max(1000, y.lag * 3500))) { keepPicture(v); v.currentTime = Math.min(t + (v.paused ? .02 : y.lag * c.speed), a.duration - .05); y.at = now; y.wait = true; if (v.paused) continue; }
     const rate = clamp(c.speed * (Math.abs(off) > .045 && Math.abs(off) <= .5 ? 1 + clamp(off * .7, -.2, .25) : 1), .0625, 16); if (Math.abs(v.playbackRate - rate) > .035 * c.speed) v.playbackRate = rate; if (v.paused) v.play().catch(() => {});
   }
   /* open the next clip early and put it on its first picture */
