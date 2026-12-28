@@ -14,6 +14,21 @@ enum SelfTest {
         web?.evaluateJavaScript(script) { _, error in if let error { log("script " + error.localizedDescription) } }
     }
 
+    /// The same check on a page opened straight from a file.
+    static var second: WKWebView?
+    static func filePage(_ bridge: Bridge, _ web: WKWebView?) {
+        let config = WKWebViewConfiguration()
+        config.userContentController.addScriptMessageHandler(bridge, contentWorld: .page, name: "glitch")
+        config.allowsInlineMediaPlayback = true
+        config.mediaTypesRequiringUserActionForPlayback = []
+        config.preferences.setValue(true, forKey: "allowFileAccessFromFileURLs")
+        config.setValue(true, forKey: "allowUniversalAccessFromFileURLs")
+        let view = WKWebView(frame: web?.bounds ?? .zero, configuration: config)
+        second = view
+        web?.superview?.addSubview(view)
+        view.loadFileURL(folder.appendingPathComponent("page.html"), allowingReadAccessTo: folder)
+    }
+
     static func log(_ text: String) {
         let url = folder.appendingPathComponent("log.txt"), line = Data((text + "\n").utf8)
         if let handle = try? FileHandle(forWritingTo: url) { handle.seekToEndOfFile(); handle.write(line); try? handle.close() } else { try? line.write(to: url) }

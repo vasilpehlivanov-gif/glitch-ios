@@ -22,7 +22,7 @@ xcrun simctl install "$ID" build-sim/Build/Products/Debug-iphonesimulator/GLITCH
 xcrun simctl ui "$ID" appearance dark
 xcrun simctl status_bar "$ID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
 DATA=$(xcrun simctl get_app_container "$ID" app.glitch.editor data)/Documents
-mkdir -p "$DATA/Media" && cp ios/test/*.mp4 ios/test/*.wav "$DATA/Media/" && cp "ios/test/${TEST:-test.js}" "$DATA/test.js"
+mkdir -p "$DATA/Media" && cp ios/test/*.mp4 ios/test/*.wav "$DATA/Media/" && cp ios/test/page.html "$DATA/"; cp "ios/test/${TEST:-test.js}" "$DATA/test.js"
 xcrun simctl io "$ID" recordVideo --codec h264 --force out/start.mov >/dev/null 2>&1 & REC=$!
 sleep 3
 xcrun simctl launch "$ID" app.glitch.editor

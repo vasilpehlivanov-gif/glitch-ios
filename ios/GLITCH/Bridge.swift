@@ -61,7 +61,11 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply, WKNavigationDeleg
             #if DEBUG
             SelfTest.start(web)
             #endif
-            return bars.insetInfo
+            var info = bars.insetInfo
+            info["media"] = await MediaServer.shared.start()
+            return info
+        case "mediaBase":
+            return await MediaServer.shared.start()
         case "chrome":
             bars.update(text("json"))
         case "haptic":
@@ -141,6 +145,8 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply, WKNavigationDeleg
             SelfTest.log(name + " " + text("text"))
             #endif
         #if DEBUG
+        case "filePage":
+            SelfTest.filePage(self, web)
         case "shot":
             await SelfTest.shot(text("name"))
         #endif
