@@ -70,7 +70,7 @@ if (window.NO_CANVAS_FILTER) {
   Document.prototype.createElement = function (tag, o) {
     const n = make.call(this, tag, o);
     if (tag === 'video') {
-      n.playsInline = true; n.muted = true; n.setAttribute('playsinline', ''); n.setAttribute('muted', ''); const play = n.play; let asked = false; n.play = function () { asked = true; return play.call(n); };
+      n.playsInline = true; n.muted = true; n.crossOrigin = 'anonymous'; n.setAttribute('playsinline', ''); n.setAttribute('muted', ''); const play = n.play; let asked = false; n.play = function () { asked = true; return play.call(n); };
       /* only if no picture came by itself, and never when somebody has started the video meanwhile */
       n.addEventListener('loadedmetadata', () => setTimeout(() => { if (n.readyState < 2 && n.paused && !asked && n.src) play.call(n).then(() => { if (!asked) n.pause(); }, () => {}); }, 800), { once: true });
     }
@@ -88,6 +88,7 @@ class PhoneFile {
 }
 {
   const make = URL.createObjectURL.bind(URL), drop = URL.revokeObjectURL.bind(URL);
-  URL.createObjectURL = o => o instanceof PhoneFile ? o.phoneUrl : make(o);
-  URL.revokeObjectURL = u => { if (!String(u).startsWith('glitch://')) drop(u); };
+  /* videos come from the small server in the app, everything else straight from the app */
+  URL.createObjectURL = o => o instanceof PhoneFile ? (Native.media && o.type.startsWith('video') ? Native.media + encodeURIComponent(o.path) : o.phoneUrl) : make(o);
+  URL.revokeObjectURL = u => { if (String(u).startsWith('blob:')) drop(u); };
 }

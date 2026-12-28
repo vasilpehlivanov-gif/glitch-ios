@@ -22,7 +22,7 @@ limit 180 xcrun simctl install "$ID" build-sim/Build/Products/Debug-iphonesimula
 limit 60 xcrun simctl ui "$ID" appearance dark
 limit 60 xcrun simctl status_bar "$ID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
 DATA=$(limit 60 xcrun simctl get_app_container "$ID" app.glitch.editor data)/Documents
-mkdir -p "$DATA/Media" && cp ios/test/*.mp4 ios/test/*.wav "$DATA/Media/" && cp ios/test/page.html "$DATA/"; cp "ios/test/${TEST:-test.js}" "$DATA/test.js"
+mkdir -p "$DATA/Media" && cp ios/test/*.mp4 ios/test/*.wav "$DATA/Media/" && cp "ios/test/${TEST:-test.js}" "$DATA/test.js"
 limit 120 xcrun simctl launch "$ID" app.glitch.editor </dev/null
 echo "$DATA" > out/data.txt; step launched; END=$(($(date +%s) + ${MINUTES:-14} * 60))
 while [ "$(date +%s)" -lt $END ]; do

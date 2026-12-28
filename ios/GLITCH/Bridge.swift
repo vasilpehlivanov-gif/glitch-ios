@@ -145,8 +145,6 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply, WKNavigationDeleg
             SelfTest.log(name + " " + text("text"))
             #endif
         #if DEBUG
-        case "filePage":
-            SelfTest.filePage(self, web)
         case "shot":
             await SelfTest.shot(text("name"))
         #endif
