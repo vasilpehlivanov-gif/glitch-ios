@@ -1,0 +1,30 @@
+name: Look at one thing in the simulator
+on:
+  push:
+    branches: [check]
+permissions:
+  contents: write
+concurrency:
+  group: check
+  cancel-in-progress: true
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-26-intel, macos-26]
+    name: ${{ matrix.mac }}
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out
+          X=$(ls -d /Applications/Xcode_26*.app | grep -vi beta | sort -V | tail -1); sudo xcode-select -s "$X"
+          python3 tools/build_mobile.py ios/GLITCH/www && python3 tools/make_xcodeproj.py
+      - run: TEST=diag.js bash ios/test/simulator.sh
+        continue-on-error: true
+      - if: always()
+        run: |
+          cd out && git init -q -b "check-${{ matrix.mac }}" && git config user.name "github-actions" && git config user.email "actions@github.com" && rm -f start.mov
+          git add -A && git commit -qm "Results" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "check-${{ matrix.mac }}"

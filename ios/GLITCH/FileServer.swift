@@ -120,13 +120,21 @@ final class FileServer: NSObject, WKURLSchemeHandler {
         var headers = ["Content-Type": Store.type(file), "Content-Length": "\(length)", "Accept-Ranges": "bytes", "Cache-Control": "no-cache", "Access-Control-Allow-Origin": "*"]
         if headers["Content-Type"] == "text/html" { headers["Content-Type"] = "text/html; charset=utf-8" }
         if status == 206 { headers["Content-Range"] = "bytes \(first)-\(last)/\(total)" }
+        #if DEBUG
+        if url.path.hasPrefix("/media/") { NSLog("GLITCH-NET %@ %@ -> %d %d-%d/%d", file.lastPathComponent, request.value(forHTTPHeaderField: "Range") ?? "whole", status, first, last, total) }
+        #endif
         guard send(key, { task.didReceive(HTTPURLResponse(url: url, statusCode: status, httpVersion: "HTTP/1.1", headerFields: headers)!) }) else { return }
         try? handle.seek(toOffset: UInt64(first))
         var left = length
         while left > 0 {
             guard let data = try? handle.read(upToCount: min(left, 512 * 1024)), !data.isEmpty else { break }
             left -= data.count
-            guard send(key, { task.didReceive(data) }) else { return }
+            guard send(key, { task.didReceive(data) }) else {
+                #if DEBUG
+                NSLog("GLITCH-NET %@ stopped with %d left", file.lastPathComponent, left)
+                #endif
+                return
+            }
         }
         _ = send(key) {
             task.didFinish()
