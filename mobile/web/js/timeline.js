@@ -73,7 +73,7 @@ function paint() { const v = view(); try { Render.frame(S.p, S.f, v, { noFx: S.b
 function tick() {
   if (!S.playing) return;
   const now = performance.now(), ft = now - lastTick; lastTick = now; slowCount = clamp(slowCount + (ft > 1700 / S.p.fps ? 1 : -1), 0, 60);
-  const f = f0 + Math.floor(Math.max(0, Audio_.ctx.currentTime - t0) * S.p.fps), end = range ? range[1] : Core.duration(S.p);
+  const f = f0 + Math.floor(Math.max(0, Clock.now()) * S.p.fps), end = range ? range[1] : Core.duration(S.p);
   if (f >= end) { if (range && S.loop) { S.f = range[0]; return play(range); } S.f = Math.max(0, end - 1); pause(); seekShow(); return; }
   S.f = f; if (f % 20 === 0) sparePlayers(S.p, f); syncVideos(); paint();
   /* too much for this phone right now: draw a smaller preview. The export is always full size. */
@@ -102,3 +102,18 @@ function syncVideos() {
   }
   for (const m of Media.values()) for (const v of m.el.values()) if (!active.has(v) && !v.paused) v.pause();
 }
+
+/* The sound is the clock. When iOS holds the sound back (a call, another app, just after opening), the picture runs on its own clock and the sound joins as soon as it is allowed. */
+const Clock = {
+  own: false, last: -1, still: 0, base: 0, asked: 0,
+  start() { this.own = false; this.last = -1; this.still = performance.now(); this.asked = 0; },
+  now() {
+    const c = Audio_.ctx, a = c.currentTime, n = performance.now(), moving = a !== this.last && this.last >= 0; if (a !== this.last) this.still = n; this.last = a;
+    if (!this.own) { if (n - this.still < 350) return a - t0; this.own = true; this.base = n - Math.max(0, a - t0) * 1000; this.asked = n; c.resume().catch(() => {}); Native.call('log', { text: 'sound is held back: ' + c.state }).catch(() => {}); }
+    const s = (n - this.base) / 1000;
+    if (moving && c.state === 'running') { Audio_.stop(); f0 += Math.floor(s * S.p.fps); t0 = a + .06; Audio_.nodes = Audio_.schedule(c, S.p, f0 / S.p.fps, t0); this.start(); return 0; }
+    if (n - this.asked > 1500) { this.asked = n; if (c.state !== 'running' || ++this.tries > 1) { this.tries = 0; Audio_.stop(); c.close().catch(() => {}); Audio_.ctx = null; this.last = -1; } Audio_.context().resume().catch(() => {}); }
+    return s;
+  }, tries: 0
+};
+{ const go = play; play = r => { go(r); if (S.playing) Clock.start(); }; }
