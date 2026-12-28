@@ -79,3 +79,14 @@ window.glitchBusy = () => { if (!busyNote) busyNote = pushToast(el('div', { clas
 /* iOS can take the graphics memory away, for example in the background. Then everything is set up again. */
 FX.recover = async function () { for (let i = 0; i < 12 && this.gl.isContextLost(); i++) await new Promise(r => setTimeout(r, 100)); if (this.gl.isContextLost()) { this.lost = false; this.init(); } if (S.p && !exporting) seekShow(); };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && FX.gl?.isContextLost()) FX.recover(); }); setInterval(() => { if (!document.hidden && !FX.busy && FX.gl?.isContextLost()) { FX.busy = true; FX.recover().finally(() => FX.busy = false); } }, 1500);
+
+/* Moving inside a video. If iOS forgets to answer, ask again, then open the video again. */
+Render.seek = async function (v, t) {
+  const once = (at, ms) => new Promise((res, rej) => {
+    const end = e => { clearTimeout(to); v.removeEventListener('seeked', ok); v.removeEventListener('loadeddata', again); v.removeEventListener('error', bad); e ? rej(e) : res(); }, to = setTimeout(() => end(new Error('slow')), ms), ok = () => { if (v.readyState >= 2) end(); }, bad = () => end(new Error('This video could not be decoded.')), again = () => { if (v.readyState >= 2 && !v.seeking && Math.abs(v.currentTime - at) < .004) end(); else v.currentTime = at; };
+    v.addEventListener('seeked', ok); v.addEventListener('error', bad); if (v.readyState < 1) v.addEventListener('loadeddata', again); else v.currentTime = at;
+  });
+  if (v.sync) v.sync.wait = false; t = clamp(t, 0, Math.max(0, (v.duration || t) - .001)); if (v.readyState >= 2 && !v.seeking && Math.abs(v.currentTime - t) < .004) return; let last;
+  for (const [i, ms] of [2500, 3000, 5000, 9000].entries()) try { if (i > 1) { const src = v.src; v.removeAttribute('src'); v.load(); v.src = src; v.load(); } return await once(i % 2 ? Math.max(0, t - .002) : t, ms); } catch (e) { last = e; if (e.message !== 'slow') throw e; Native.call('log', { text: `seek ${t.toFixed(2)} did not answer, try ${i + 2}` }).catch(() => {}); }
+  throw new Error('A video frame took too long to load. The file may be damaged or use an unsupported codec.');
+};

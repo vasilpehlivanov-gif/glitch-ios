@@ -1,20 +1,12 @@
-/* Looks only at how the web view handles video: seeking, playing, both together. */
+/* Plays a real project and writes down where the videos are compared with the clock. */
 (async () => {
-  const log = t => Native.call('log', { text: t }), w = ms => new Promise(r => setTimeout(r, ms)), T0 = performance.now(), sec = () => ((performance.now() - T0) / 1000).toFixed(1);
-  const url = n => new PhoneFile({ path: 'm/' + n, name: n, type: 'video/mp4' }).phoneUrl, open = async (n, attach) => { const v = document.createElement('video'); v.preload = 'auto'; v.src = url(n); if (attach) { v.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;z-index:999'; document.body.append(v); } const t = performance.now(); await new Promise(r => { v.addEventListener('loadeddata', r, { once: true }); setTimeout(r, 8000); }); log(`  open ${Math.round(performance.now() - t)} ms ready ${v.readyState}`); return v; };
-  const seek = (v, t) => new Promise(r => { const a = performance.now(), e = () => { clearTimeout(x); r(Math.round(performance.now() - a)); }, x = setTimeout(() => { v.removeEventListener('seeked', e); r('STUCK'); }, 6000); v.addEventListener('seeked', e, { once: true }); v.currentTime = t; });
-  const watch = async (v, n = 12) => { const l = []; for (let i = 0; i < n; i++) { await w(250); l.push(v.currentTime.toFixed(2) + (v.seeking ? 's' : '') + (v.paused ? 'p' : '') + (v.readyState < 3 ? 'r' + v.readyState : '')); } return l.join(' '); }, close = v => { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); };
+  const log = t => Native.call('log', { text: t }), w = ms => new Promise(r => setTimeout(r, ms));
+  const near = cv => { const c = document.createElement('canvas'); c.width = c.height = 24; const g = c.getContext('2d'); g.drawImage(cv, 0, 0, 24, 24); const d = g.getImageData(0, 0, 24, 24).data; let a = 0; for (let i = 0; i < d.length; i++) if (i % 4 < 3) a += d[i]; return Math.round(a / 1728); };
+  const run = async (from, ms) => { S.f = from; await seekShow(); await w(1200); const l = [], t0_ = performance.now(); play(); while (performance.now() - t0_ < ms) { await w(300); const c = clipUnder(S.f), v = c && Render.video(c); l.push(`${S.f}:${v ? (v.currentTime - Render.sourceTime(S.p, c, S.f)).toFixed(2) + (v.seeking ? 's' : '') + (v.paused ? 'p' : '') + (v.readyState < 3 ? 'r' + v.readyState : '') : '-'}:${near(view())}`); } pause(); log('  ' + l.join(' ')); };
   try {
-    await w(6000); await until_(); async function until_() { while (document.querySelector('#splash')) await w(200); } Home.drop(); await w(1500);
-    for (const attach of [false, true]) {
-      log(`== ${attach ? 'in the page' : 'not in the page'} ${sec()}`); let v = await open('a.mp4', attach); const s = []; for (const t of [1, 2, .5, 3, 1.2, 1.25, 1.3]) s.push(await seek(v, t)); log('  seeks ' + s.join(' '));
-      v.play().catch(e => log('  play ' + e.message)); log('  play after seek ' + await watch(v)); log('  seek while playing ' + await seek(v, .5)); log('  then ' + await watch(v)); v.pause(); await w(300);
-      seek(v, 1); v.play().catch(e => log('  play ' + e.message)); log('  play while seeking ' + await watch(v)); v.pause(); await w(300); v.currentTime = 2; await w(20); v.currentTime = 2.2; await w(20); log('  third seek in a row ' + await seek(v, 2.4)); log('  after that ' + await seek(v, .3)); close(v);
-      const a = await open('a.mp4', attach), b = await open('b.mp4', attach); a.play().catch(() => {}); b.play().catch(() => {}); log('  two: ' + await watch(a, 6) + ' | ' + await watch(b, 6)); close(a); close(b);
-      v = await open('a.mp4', attach); const c = document.createElement('canvas'); c.width = 640; c.height = 360; const g = c.getContext('2d'); let go = true, n = 0; const f = () => { if (!go) return; n++; g.drawImage(v, 0, 0, 640, 360); requestAnimationFrame(f); }; f(); v.play().catch(() => {}); log('  drawn on a canvas ' + await watch(v) + ' frames ' + n); go = false; log('  seek after drawing ' + await seek(v, .4)); close(v);
-      v = await open('a.mp4', attach); v.playbackRate = 1.1; v.play().catch(() => {}); log('  rate 1.1 ' + await watch(v, 8)); v.playbackRate = 1; log('  rate back ' + await watch(v, 5)); close(v);
-    }
-    log('== audio context running ' + sec()); const x = Audio_.context(); await x.resume(); const o = x.createOscillator(); o.connect(x.destination); o.start(); const v = await open('a.mp4'); v.play().catch(() => {}); log('  play with sound context ' + await watch(v) + ' ctx ' + x.currentTime.toFixed(2)); o.stop(); close(v);
+    while (document.querySelector('#splash')) await w(300); await w(1500); const files = ['a.mp4', 'b.mp4'].map(n => new PhoneFile({ path: 'm/' + n, name: n, type: 'video/mp4', size: 100000 })); await Home.startMedia([...files, files[0]]); while (Loading.on || !document.querySelector('#loading').hidden) await w(300); await w(2000);
+    log('clips ' + S.p.clips.map(c => c.start + '+' + c.dur).join(' ')); log('from the start'); await run(0, 9000); log('from the middle'); await run(60, 6000); applyFx('lab_heat'); await w(500); Sheets.close(); S.sel.clear(); refresh(); log('with an effect, q ' + S.q); await run(0, 5000); log('q ' + S.q);
+    await Native.call('shot', { name: 'after' }); const t1 = performance.now(), r = await exportVideo({ width: 640, height: 360, fps: 24, quality: 'small', audio: true, onProgress() {} }); log('export ' + JSON.stringify(r) + ' ' + Math.round(performance.now() - t1));
   } catch (e) { log('NO ' + e.stack); }
   log('END');
 })(); 0;

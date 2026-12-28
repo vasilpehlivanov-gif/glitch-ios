@@ -90,7 +90,7 @@ function syncVideos() {
   const active = new Set(), now = performance.now(), fps = S.p.fps;
   for (const { clip: c } of Render.visible(S.p, S.f)) {
     if (c.kind !== 'media') continue; const a = Core.asset(S.p, c.assetId); if (!a || a.type !== 'video' || !Media.get(c.assetId)) continue;
-    const v = Render.video(c), t = Render.sourceTime(S.p, c, S.f), y = v.sync || (v.sync = { at: -1e9, lag: .1, wait: false }); active.add(v); v.priming = false; if (v.readyState < 1) continue;
+    const v = Render.video(c), t = Render.sourceTime(S.p, c, S.f), y = v.sync || (v.sync = { at: -1e9, lag: .1, wait: false }); active.add(v); if (v.readyState < 1) continue;
     if (y.wait && !v.seeking) { y.wait = false; y.lag = clamp((y.lag + (now - y.at) / 1000) / 2, .03, 1.2); }
     if (c.freeze || t >= a.duration - .05) { if (!v.paused) v.pause(); if (Math.abs(v.currentTime - t) > .05 && !v.seeking) v.currentTime = Math.min(t, a.duration - .05); continue; }
     const off = t - v.currentTime, jump = v.paused ? .06 : .35; if (Math.abs(off) > jump && !v.seeking && now - y.at > (v.paused ? 0 : 1000)) { v.currentTime = Math.min(t + (v.paused ? .02 : y.lag * c.speed), a.duration - .05); y.at = now; y.wait = true; }
@@ -98,7 +98,7 @@ function syncVideos() {
   }
   /* open the next clip early and put it on its first picture */
   for (const c of S.p.clips) if (c.kind === 'media' && c.start > S.f && c.start - S.f < fps * 1.6 && Media.get(c.assetId) && Core.asset(S.p, c.assetId).type === 'video') {
-    const v = Render.video(c), t = c.in / fps; active.add(v); if (v.readyState >= 1 && !v.seeking && !v.priming) { if (!v.paused) v.pause(); if (Math.abs(v.currentTime - t) > .05) v.currentTime = t; }
+    const v = Render.video(c), t = c.in / fps; active.add(v); if (v.readyState >= 1 && !v.seeking) { if (!v.paused) v.pause(); if (Math.abs(v.currentTime - t) > .05) v.currentTime = t; }
   }
   for (const m of Media.values()) for (const v of m.el.values()) if (!active.has(v) && !v.paused) v.pause();
 }

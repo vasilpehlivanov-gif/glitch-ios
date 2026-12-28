@@ -69,7 +69,11 @@ if (window.NO_CANVAS_FILTER) {
   const make = Document.prototype.createElement;
   Document.prototype.createElement = function (tag, o) {
     const n = make.call(this, tag, o);
-    if (tag === 'video') { n.playsInline = true; n.muted = true; n.setAttribute('playsinline', ''); n.setAttribute('muted', ''); n.addEventListener('loadedmetadata', () => { if (n.readyState < 2 && n.paused) { n.priming = true; n.play().then(() => { if (n.priming) n.pause(); n.priming = false; }, () => n.priming = false); } }, { once: true }); }
+    if (tag === 'video') {
+      n.playsInline = true; n.muted = true; n.setAttribute('playsinline', ''); n.setAttribute('muted', ''); const play = n.play; let asked = false; n.play = function () { asked = true; return play.call(n); };
+      /* only if no picture came by itself, and never when somebody has started the video meanwhile */
+      n.addEventListener('loadedmetadata', () => setTimeout(() => { if (n.readyState < 2 && n.paused && !asked && n.src) play.call(n).then(() => { if (!asked) n.pause(); }, () => {}); }, 800), { once: true });
+    }
     return n;
   };
 }
