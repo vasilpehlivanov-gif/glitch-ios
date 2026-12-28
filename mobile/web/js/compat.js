@@ -74,8 +74,9 @@ if (window.NO_CANVAS_FILTER) {
       /* WebKit forgets a jump when the video is started or stopped before the jump has ended. So both wait for it. */
       const apply = () => { clearTimeout(timer); timer = 0; const w = want; want = ''; if (w === 'play') play.call(n).catch(() => {}); else if (w) pause.call(n); }, later = w => { want = w; if (!timer) timer = setTimeout(apply, 1500); };
       n.play = function () { if (n.seeking) { later('play'); return Promise.resolve(); } want = ''; return play.call(n); }; n.pause = function () { if (n.seeking) { if (want || !n.paused) later('pause'); return; } want = ''; pause.call(n); }; n.addEventListener('seeked', () => { if (want) apply(); });
-      /* iOS stops after reading the length. A tiny jump makes it read the first picture. */
-      n.addEventListener('loadedmetadata', () => { if (n.readyState < 2 && !n.seeking && n.paused) n.currentTime = .001; });
+      /* iOS shows no picture until a video has been started once. So it is started and stopped again right away, unless somebody really wants it to play. */
+      let asked = false; const ask = n.play; n.play = function () { asked = true; return ask.call(n); }; n.addEventListener('loadstart', () => asked = false);
+      n.addEventListener('loadedmetadata', () => { if (n.readyState < 2 && n.paused && !asked) play.call(n).then(() => { if (!asked) n.pause(); }, () => {}); });
     }
     return n;
   };

@@ -8,5 +8,17 @@
     log('import took ' + Math.round(performance.now() - t5) + ' ms ' + document.querySelector('#toast').textContent); log('clips ' + S.p.clips.map(c => c.start + '+' + c.dur).join(' ')); log('from the start, sound ' + (Audio_.ctx && Audio_.ctx.state)); await run(0, 9000); log('from the middle'); await run(60, 6000); applyFx('lab_heat'); await w(500); Sheets.close(); S.sel.clear(); refresh(); log('with an effect, q ' + S.q); await run(0, 5000); log('q ' + S.q);
     await Native.call('shot', { name: 'after' }); const t1 = performance.now(), r = await exportVideo({ width: 640, height: 360, fps: 24, quality: 'small', audio: true, onProgress() {} }); log('export ' + JSON.stringify(r) + ' ' + Math.round(performance.now() - t1));
   } catch (e) { log('NO ' + e.stack); }
+  /* how WebKit reacts, without any of our helpers */
+  try {
+    const P = HTMLMediaElement.prototype, raw = {}, url = URL.createObjectURL(new PhoneFile({ path: 'm/a.mp4', type: 'video/mp4' })), mk = attach => { const f = document.createElement('iframe'); const v = Document.prototype.createElement === document.createElement ? null : null; const n = document.createElementNS('http://www.w3.org/1999/xhtml', 'video'); n.muted = n.playsInline = true; n.crossOrigin = 'anonymous'; n.preload = 'auto'; if (attach) { n.style.cssText = 'position:fixed;left:0;top:0;width:4px;height:4px;opacity:.02'; document.body.append(n); } n.src = url; return n; };
+    const on = (v, e, ms = 4000) => new Promise(r => { const f = () => { clearTimeout(x); r(true); }, x = setTimeout(() => { v.removeEventListener(e, f); r(false); }, ms); v.addEventListener(e, f, { once: true }); }), seek = async (v, t) => { const a = performance.now(), p = on(v, 'seeked'); v.currentTime = t; return await p ? Math.round(performance.now() - a) : 'STUCK'; }, st = v => `ready ${v.readyState} at ${v.currentTime.toFixed(2)}${v.seeking ? ' seeking' : ''}${v.paused ? ' paused' : ''}`, end = v => { P.pause.call(v); v.removeAttribute('src'); v.load(); v.remove(); };
+    for (const attach of [false, true]) {
+      log('variants, ' + (attach ? 'in the page' : 'loose')); let v = mk(attach); await on(v, 'loadedmetadata', 6000); await w(1500); log('  1 nothing: ' + st(v)); log('    seek ' + await seek(v, 1) + ' ' + st(v)); end(v);
+      v = mk(attach); await on(v, 'loadedmetadata', 6000); await v.play(); v.pause(); log('  2 play, pause: ' + st(v)); log('    seek at once ' + await seek(v, 1) + ' then ' + await seek(v, .5) + ' ' + await seek(v, 2) + ' ' + st(v)); end(v);
+      v = mk(attach); await on(v, 'loadedmetadata', 6000); await v.play(); v.pause(); await w(200); log('  3 play, pause, wait: ' + st(v)); log('    seek ' + await seek(v, 1) + ' then ' + await seek(v, .5) + ' ' + await seek(v, 2) + ' ' + st(v)); end(v);
+      v = mk(attach); v.play().catch(() => {}); await on(v, 'loadeddata', 6000); const q = seek(v, 1); log('  4 seek at loadeddata while starting: ' + await q + ' ' + st(v)); v.pause(); log('    then ' + await seek(v, .5) + ' ' + await seek(v, 2) + ' ' + st(v)); end(v);
+      v = mk(attach); await on(v, 'loadedmetadata', 6000); v.play().catch(() => {}); await on(v, 'timeupdate', 5000); v.pause(); const l = []; for (let i = 0; i < 12; i++) l.push(await seek(v, .1 + i * .3)); log('  5 after first timeupdate, 12 seeks: ' + l.join(' ')); end(v);
+    }
+  } catch (e) { log('NO ' + e.stack); }
   log('END');
 })(); 0;
